@@ -1,0 +1,75 @@
+{
+  "model": "baseline (DaOrcsEDR train.py logic, LightGBM)",
+  "operating_threshold": 0.9452473284252273,
+  "threshold_rule": "largest-TPR threshold with validation FPR <= 0.005",
+  "trees": 356,
+  "data": {
+    "train_dedup": {
+      "rows": 140000,
+      "kept": 70000,
+      "duplicate_rows": 70000,
+      "label_conflicts": 0,
+      "deduplicated": true
+    },
+    "fit_files": 53157,
+    "validation_files": 20000,
+    "val_frac": 0.15,
+    "challenge_train_rows": 3157
+  },
+  "validation": {
+    "n": 20000,
+    "roc_auc": 0.9958238300000001,
+    "tpr": 0.8909,
+    "fpr": 0.005
+  },
+  "test": {
+    "n": 40000,
+    "roc_auc": 0.9962213699999999,
+    "tpr_at_operating_threshold": 0.8806,
+    "fpr_at_operating_threshold": 0.0032
+  },
+  "challenge_holdout": {
+    "n": 3158,
+    "caught_at_operating_threshold": 0.7222925902469918,
+    "caught_at_0.5": 0.8917036098796707,
+    "split_file": "splits/challenge_holdout.txt",
+    "by_file_type": {
+      "all": {
+        "n": 3158,
+        "caught_at_operating_threshold": 0.7222925902469918
+      },
+      "pe_only (Win32+Win64+Dot_Net)": {
+        "n": 2106,
+        "caught_at_operating_threshold": 0.5906932573599241
+      },
+      "non_pe (PDF+ELF+APK)": {
+        "n": 1052,
+        "caught_at_operating_threshold": 0.9857414448669202
+      },
+      "APK": {
+        "n": 230,
+        "caught_at_operating_threshold": 1.0
+      },
+      "Dot_Net": {
+        "n": 335,
+        "caught_at_operating_threshold": 0.844776119402985
+      },
+      "ELF": {
+        "n": 230,
+        "caught_at_operating_threshold": 0.9347826086956522
+      },
+      "PDF": {
+        "n": 592,
+        "caught_at_operating_threshold": 1.0
+      },
+      "Win32": {
+        "n": 1121,
+        "caught_at_operating_threshold": 0.7743086529884032
+      },
+      "Win64": {
+        "n": 650,
+        "caught_at_operating_threshold": 0.14307692307692307
+      }
+    }
+  }
+}

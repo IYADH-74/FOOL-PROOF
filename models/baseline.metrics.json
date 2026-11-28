@@ -1,0 +1,171 @@
+{
+  "params": {
+    "boosting_type": "gbdt",
+    "objective": "binary",
+    "metric": [
+      "binary_logloss",
+      "auc"
+    ],
+    "num_iterations": 2000,
+    "learning_rate": 0.05,
+    "num_leaves": 127,
+    "min_data_in_leaf": 100,
+    "lambda_l2": 10.0,
+    "feature_fraction": 0.5,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "seed": 59571,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbose": -1,
+    "device": "cpu",
+    "num_threads": 8
+  },
+  "train_seconds": 79.3,
+  "trees": 356,
+  "best_iteration": 356,
+  "n_features": 2568,
+  "feature_layout": [
+    {
+      "group": "general",
+      "offset": 0,
+      "dim": 7,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "histogram",
+      "offset": 7,
+      "dim": 256,
+      "analyzer_supplied": true
+    },
+    {
+      "group": "byteentropy",
+      "offset": 263,
+      "dim": 256,
+      "analyzer_supplied": true
+    },
+    {
+      "group": "strings",
+      "offset": 519,
+      "dim": 177,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "header",
+      "offset": 696,
+      "dim": 74,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "section",
+      "offset": 770,
+      "dim": 224,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "imports",
+      "offset": 994,
+      "dim": 1282,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "exports",
+      "offset": 2276,
+      "dim": 129,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "datadirectories",
+      "offset": 2405,
+      "dim": 34,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "richheader",
+      "offset": 2439,
+      "dim": 33,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "authenticode",
+      "offset": 2472,
+      "dim": 8,
+      "analyzer_supplied": false
+    },
+    {
+      "group": "pefilewarnings",
+      "offset": 2480,
+      "dim": 88,
+      "analyzer_supplied": false
+    }
+  ],
+  "max_fpr_target": 0.005,
+  "data": {
+    "train_dedup": {
+      "rows": 140000,
+      "kept": 70000,
+      "duplicate_rows": 70000,
+      "label_conflicts": 0,
+      "deduplicated": true
+    },
+    "fit_files": 53157,
+    "validation_files": 20000,
+    "val_frac": 0.15,
+    "challenge_train_rows": 3157
+  },
+  "validation": {
+    "n": 20000,
+    "max_fpr": 0.005,
+    "seconds": 0.32,
+    "roc_auc": 0.9958238300000001,
+    "average_precision": 0.9960284762949436,
+    "tpr_at_max_fpr": 0.8909,
+    "fpr_at_max_fpr": 0.005,
+    "oracle_threshold": 0.9452473284252273,
+    "tpr_at_0.5": 0.9673,
+    "fpr_at_0.5": 0.0287,
+    "operating_threshold": 0.9452473284252273
+  },
+  "operating_threshold": 0.9452473284252273,
+  "test": {
+    "n": 40000,
+    "max_fpr": 0.005,
+    "seconds": 1.07,
+    "roc_auc": 0.9962213699999999,
+    "average_precision": 0.9965101453037143,
+    "tpr_at_max_fpr": 0.9026,
+    "fpr_at_max_fpr": 0.005,
+    "oracle_threshold": 0.9110831704079753,
+    "tpr_at_0.5": 0.9686,
+    "fpr_at_0.5": 0.0213,
+    "operating_threshold": 0.9452473284252273,
+    "tpr_at_operating_threshold": 0.8806,
+    "fpr_at_operating_threshold": 0.0032,
+    "note": "operating_threshold was chosen on validation and only applied here; oracle_threshold is the test-selected value (optimistic, kept for comparison with older reports)"
+  },
+  "train_fit": {
+    "n": 50000,
+    "max_fpr": 0.005,
+    "seconds": 0.75,
+    "roc_auc": 0.9999997072000001,
+    "average_precision": 0.9999997072594089,
+    "tpr_at_max_fpr": 1.0,
+    "fpr_at_max_fpr": 0.005,
+    "oracle_threshold": 0.16366222276876047,
+    "tpr_at_0.5": 0.99984,
+    "fpr_at_0.5": 0.00032,
+    "note": "fit statistic on a subsample of the training split, not a generalisation measure"
+  },
+  "challenge": {
+    "n": 3158,
+    "max_fpr": 0.005,
+    "seconds": 0.09,
+    "roc_auc": null,
+    "average_precision": null,
+    "tpr_at_max_fpr": null,
+    "caught_at_0.5": 0.8917036098796707,
+    "caught_at_operating_threshold": 0.7222925902469918,
+    "note": "single-class split: ROC-AUC/AP undefined, only the catch rates are meaningful",
+    "held_out_fraction": 0.5001
+  }
+}
