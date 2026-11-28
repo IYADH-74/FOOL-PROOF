@@ -152,6 +152,7 @@ Commit history (generated):
 - `05afa39` M6: README with script-generated results, DISCLOSURE, limitations
 - `dce7d17` docs: refresh generated README history
 - `09acfe5` fix: keep model files and data bundles byte-exact in git
+- `dc318a5` Retrain on full EMBER2024 Win64: all 52 train weeks, all 12 test weeks
 <!-- /AUTO:HISTORY -->
 
 ## Disclosure & safety
