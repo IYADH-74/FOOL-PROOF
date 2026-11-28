@@ -1,0 +1,2124 @@
+[
+  {
+    "sha256": "0147a9cc33a3b925e1fe129c1549edb546c9c8109c8f4abd2ab5aa336b7891a2",
+    "family": "discordbot",
+    "edits": [
+      "edit_header()",
+      "forge_signature()"
+    ],
+    "baseline_score": 0.7114385330271654,
+    "foolproof_score": 0.9909300002645499,
+    "foolproof": {
+      "score": 0.9909300002362988,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.049,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.475
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.64
+            },
+            {
+              "feature": "datadir.SECURITY.virtual_address",
+              "value": 74929048.0,
+              "log_odds": -0.635
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 0.827,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.641
+            },
+            {
+              "feature": "header.image_base",
+              "value": 5368709120.0,
+              "log_odds": 0.103
+            },
+            {
+              "feature": "header.dll_characteristic:GUARD_CF",
+              "value": 1.0,
+              "log_odds": -0.101
+            }
+          ]
+        },
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": 0.47,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['j']",
+              "value": 0.009790551848709583,
+              "log_odds": 0.075
+            },
+            {
+              "feature": "strings.char['J']",
+              "value": 0.009894092567265034,
+              "log_odds": 0.073
+            },
+            {
+              "feature": "strings.char['q']",
+              "value": 0.010279636830091476,
+              "log_odds": 0.06
+            }
+          ]
+        },
+        {
+          "reason": "Exported functions",
+          "key": "exports",
+          "log_odds": 0.405,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "exports.count",
+              "value": 0.0,
+              "log_odds": 0.41
+            },
+            {
+              "feature": "exports.bucket[8]",
+              "value": 0.0,
+              "log_odds": -0.002
+            },
+            {
+              "feature": "exports.bucket[52]",
+              "value": 0.0,
+              "log_odds": 0.002
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": -0.485,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.414
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 1.0,
+              "log_odds": -0.064
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.019
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.479,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 53942804.0,
+              "log_odds": -0.293
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1713330560.0,
+              "log_odds": -0.138
+            },
+            {
+              "feature": "authenticode.chain_max_depth",
+              "value": 2.0,
+              "log_odds": -0.023
+            }
+          ]
+        },
+        {
+          "reason": "Data appended after the program (overlay)",
+          "key": "overlay",
+          "log_odds": -0.217,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.overlay_entropy",
+              "value": 7.996678829193115,
+              "log_odds": -0.335
+            },
+            {
+              "feature": "section.overlay_size",
+              "value": 74658712.0,
+              "log_odds": 0.183
+            },
+            {
+              "feature": "section.overlay_size_ratio",
+              "value": 0.9962831735610962,
+              "log_odds": -0.065
+            }
+          ]
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.141,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.038
+            },
+            {
+              "feature": "imports.library_bucket[30]",
+              "value": 1.0,
+              "log_odds": -0.026
+            },
+            {
+              "feature": "imports.library_bucket[51]",
+              "value": 0.0,
+              "log_odds": -0.025
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 0.674
+    },
+    "tamper": {
+      "tamper_score": 0.8162112630751223,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "data-directory entries inconsistent with the rest of the file",
+        "a certificate table that doesn't fit the file (possible copied signature)",
+        "data appended after the end of the program"
+      ]
+    }
+  },
+  {
+    "sha256": "019f7648cfb193297201fdfad210d1c64184c8533c85df6808c6eeb9af5db380",
+    "family": "expiro",
+    "edits": [
+      "swap_richheader()",
+      "add_section(nbytes=217251, name=.reloc)",
+      "add_section(nbytes=585430, name=.didat)",
+      "inject_strings(nbytes=638740)",
+      "forge_signature()"
+    ],
+    "baseline_score": 0.32522315091953613,
+    "foolproof_score": 0.9997048108665593,
+    "foolproof": {
+      "score": 0.9997048108662978,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.598,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.768
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.533
+            },
+            {
+              "feature": "datadir.BASERELOC.size",
+              "value": 0.0,
+              "log_odds": 0.326
+            }
+          ]
+        },
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": 1.977,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 1.0,
+              "log_odds": 1.723
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 2.0,
+              "log_odds": 0.263
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.014
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.044,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.697
+            },
+            {
+              "feature": "header.dll_characteristic:TERMINAL_SERVER_AWARE",
+              "value": 1.0,
+              "log_odds": 0.114
+            },
+            {
+              "feature": "header.address_of_entrypoint",
+              "value": 6784.0,
+              "log_odds": -0.105
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 0.805,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.vsize_bucket[5]",
+              "value": -1720483.0,
+              "log_odds": 0.415
+            },
+            {
+              "feature": "section.size_bucket[5]",
+              "value": -1716387.0,
+              "log_odds": 0.233
+            },
+            {
+              "feature": "section.n_rx",
+              "value": 2.0,
+              "log_odds": 0.111
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": -0.795,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['i']",
+              "value": 0.05429967865347862,
+              "log_odds": -0.171
+            },
+            {
+              "feature": "strings.char['Q']",
+              "value": 0.0008751721470616758,
+              "log_odds": -0.161
+            },
+            {
+              "feature": "strings.char['g']",
+              "value": 0.019712096080183983,
+              "log_odds": -0.058
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.38,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 91980688.0,
+              "log_odds": -0.189
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1705339392.0,
+              "log_odds": -0.118
+            },
+            {
+              "feature": "authenticode.empty_program_name",
+              "value": 1.0,
+              "log_odds": -0.052
+            }
+          ]
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.221,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[30]",
+              "value": 0.0,
+              "log_odds": -0.081
+            },
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.027
+            },
+            {
+              "feature": "imports.library_bucket[51]",
+              "value": 0.0,
+              "log_odds": -0.025
+            }
+          ]
+        },
+        {
+          "reason": "Byte-value distribution",
+          "key": "bytes",
+          "log_odds": -0.165,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "histogram[0x01]",
+              "value": 0.01220789272338152,
+              "log_odds": -0.163
+            },
+            {
+              "feature": "histogram[0x7a]",
+              "value": 0.001633980544283986,
+              "log_odds": -0.114
+            },
+            {
+              "feature": "histogram[0x80]",
+              "value": 0.001500460784882307,
+              "log_odds": 0.051
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 1.0
+    },
+    "tamper": {
+      "tamper_score": 0.9999753141676506,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "injected strings",
+        "data appended after the end of the program",
+        "data-directory entries inconsistent with the rest of the file"
+      ]
+    }
+  },
+  {
+    "sha256": "01f29c10eddb472f8c172845d03818c780f833ce9cd8f46e1b48d046060cf98b",
+    "family": "lummac2",
+    "edits": [
+      "swap_richheader()",
+      "forge_signature()"
+    ],
+    "baseline_score": 0.4333960555037895,
+    "foolproof_score": 0.982178570821967,
+    "foolproof": {
+      "score": 0.9821785707909798,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.134,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.564
+            },
+            {
+              "feature": "header.dll_characteristic:TERMINAL_SERVER_AWARE",
+              "value": 1.0,
+              "log_odds": 0.172
+            },
+            {
+              "feature": "header.image_base",
+              "value": 5368709120.0,
+              "log_odds": 0.1
+            }
+          ]
+        },
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 0.989,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.575
+            },
+            {
+              "feature": "datadir.SECURITY.virtual_address",
+              "value": 17184768.0,
+              "log_odds": -0.407
+            },
+            {
+              "feature": "datadir.EXCEPTION.size",
+              "value": 161412.0,
+              "log_odds": -0.307
+            }
+          ]
+        },
+        {
+          "reason": "Suspicious string patterns (URLs, IPs, paths, registry...)",
+          "key": "strings_ioc",
+          "log_odds": 0.899,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.pattern[snapshot]",
+              "value": 263.0,
+              "log_odds": 0.143
+            },
+            {
+              "feature": "strings.pattern[crypt]",
+              "value": 1180.0,
+              "log_odds": 0.126
+            },
+            {
+              "feature": "strings.pattern[http]",
+              "value": 131.0,
+              "log_odds": 0.088
+            }
+          ]
+        },
+        {
+          "reason": "Imported Windows API functions",
+          "key": "import_funcs",
+          "log_odds": 0.517,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.function_bucket[637]",
+              "value": 1.0,
+              "log_odds": 0.121
+            },
+            {
+              "feature": "imports.function_bucket[702]",
+              "value": 1.0,
+              "log_odds": 0.065
+            },
+            {
+              "feature": "imports.function_bucket[27]",
+              "value": 1.0,
+              "log_odds": 0.061
+            }
+          ],
+          "evidence": [
+            "KERNEL32.dll!VirtualFree",
+            "KERNEL32.dll!CreateThread",
+            "KERNEL32.dll!AddVectoredExceptionHandler"
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": -0.58,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.423
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 0.0,
+              "log_odds": -0.14
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.015
+            }
+          ]
+        },
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": -0.556,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['Q']",
+              "value": 0.00037823233287781477,
+              "log_odds": -0.196
+            },
+            {
+              "feature": "strings.char['_']",
+              "value": 0.0034560835920274258,
+              "log_odds": 0.138
+            },
+            {
+              "feature": "strings.char['p']",
+              "value": 0.029051899909973145,
+              "log_odds": -0.081
+            }
+          ]
+        },
+        {
+          "reason": "Exported functions",
+          "key": "exports",
+          "log_odds": -0.426,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "exports.count",
+              "value": 128.0,
+              "log_odds": -0.42
+            },
+            {
+              "feature": "exports.bucket[5]",
+              "value": -1.0,
+              "log_odds": -0.006
+            },
+            {
+              "feature": "exports.bucket[103]",
+              "value": 0.0,
+              "log_odds": -0.003
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.381,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 1711615232.0,
+              "log_odds": -0.236
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1711615232.0,
+              "log_odds": -0.142
+            },
+            {
+              "feature": "authenticode.num_certs",
+              "value": 1.0,
+              "log_odds": -0.007
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 0.537
+    },
+    "tamper": {
+      "tamper_score": 0.9919388615394605,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "data-directory entries inconsistent with the rest of the file",
+        "a certificate table that doesn't fit the file (possible copied signature)",
+        "a build fingerprint (Rich header) copied from another program"
+      ]
+    }
+  },
+  {
+    "sha256": "042d1c440497b0c72df167e3b4694d7a6134da4124019f9afa030a80c2a49242",
+    "family": "cobaltstrike",
+    "edits": [
+      "add_imports(n_funcs=57, seed=1142097670)",
+      "add_section(nbytes=25339, name=.gfids)"
+    ],
+    "baseline_score": 0.8044500702784926,
+    "foolproof_score": 0.9937172133712047,
+    "foolproof": {
+      "score": 0.9937172133579575,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 3.674,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.891
+            },
+            {
+              "feature": "datadir.RESOURCE.size",
+              "value": 0.0,
+              "log_odds": 0.872
+            },
+            {
+              "feature": "datadir.IAT.size",
+              "value": 480.0,
+              "log_odds": 0.661
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.102,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.686
+            },
+            {
+              "feature": "header.subsystem",
+              "value": 2.0,
+              "log_odds": 0.245
+            },
+            {
+              "feature": "header.sizeof_image",
+              "value": 98304.0,
+              "log_odds": -0.149
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 1.021,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.entropy_bucket[32]",
+              "value": -5.796959400177002,
+              "log_odds": 0.407
+            },
+            {
+              "feature": "section.entropy_bucket[41]",
+              "value": -12.619022369384766,
+              "log_odds": 0.286
+            },
+            {
+              "feature": "section.max_entropy",
+              "value": 6.356250286102295,
+              "log_odds": -0.127
+            }
+          ]
+        },
+        {
+          "reason": "Exported functions",
+          "key": "exports",
+          "log_odds": 0.475,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "exports.count",
+              "value": 0.0,
+              "log_odds": 0.479
+            },
+            {
+              "feature": "exports.bucket[47]",
+              "value": 0.0,
+              "log_odds": -0.004
+            },
+            {
+              "feature": "exports.bucket[52]",
+              "value": 0.0,
+              "log_odds": 0.003
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": -0.859,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['p']",
+              "value": 0.02729022689163685,
+              "log_odds": -0.213
+            },
+            {
+              "feature": "strings.char['Q']",
+              "value": 0.0050956858322024345,
+              "log_odds": 0.122
+            },
+            {
+              "feature": "strings.char['_']",
+              "value": 0.03510361164808273,
+              "log_odds": -0.111
+            }
+          ]
+        },
+        {
+          "reason": "Entropy profile (packed / encrypted regions)",
+          "key": "entropy_profile",
+          "log_odds": -0.769,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "byteentropy[H13,b15]",
+              "value": 0.04569430649280548,
+              "log_odds": -0.075
+            },
+            {
+              "feature": "byteentropy[H4,b13]",
+              "value": 0.0006026113405823708,
+              "log_odds": -0.044
+            },
+            {
+              "feature": "byteentropy[H13,b0]",
+              "value": 0.1401182860136032,
+              "log_odds": -0.044
+            }
+          ]
+        },
+        {
+          "reason": "Byte-value distribution",
+          "key": "bytes",
+          "log_odds": -0.632,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "histogram[0x7a]",
+              "value": 0.00046544778160750866,
+              "log_odds": -0.181
+            },
+            {
+              "feature": "histogram[0xf2]",
+              "value": 0.004858111031353474,
+              "log_odds": -0.111
+            },
+            {
+              "feature": "histogram[0x01]",
+              "value": 0.01714884117245674,
+              "log_odds": -0.084
+            }
+          ]
+        },
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": -0.562,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.381
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 0.0,
+              "log_odds": -0.17
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.019
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 0.849
+    },
+    "tamper": {
+      "tamper_score": 0.9525926034950013,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "injected blocks of readable text",
+        "entropy profile diluted by appended content",
+        "byte statistics diluted by appended content"
+      ]
+    }
+  },
+  {
+    "sha256": "048fec20c85a4e7ac124e1df067bc79843114fe46718525dd92fa72d902d3e49",
+    "family": null,
+    "edits": [
+      "forge_signature()",
+      "add_section(nbytes=477947, name=.tls)",
+      "add_section(nbytes=958038, name=.CRT)"
+    ],
+    "baseline_score": 0.9387158284828915,
+    "foolproof_score": 0.9999220785641,
+    "foolproof": {
+      "score": 0.9999220785639051,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 1.993,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.217
+            },
+            {
+              "feature": "datadir.SECURITY.virtual_address",
+              "value": 38874880.0,
+              "log_odds": -0.793
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.687
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 1.393,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.entropy_bucket[41]",
+              "value": -6.502004146575928,
+              "log_odds": 0.423
+            },
+            {
+              "feature": "section.entropy_bucket[18]",
+              "value": -3.680866003036499,
+              "log_odds": 0.307
+            },
+            {
+              "feature": "section.entropy_bucket[43]",
+              "value": 7.554978370666504,
+              "log_odds": 0.183
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.027,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.651
+            },
+            {
+              "feature": "header.image_base",
+              "value": 5368709120.0,
+              "log_odds": 0.108
+            },
+            {
+              "feature": "header.dll_characteristic:GUARD_CF",
+              "value": 1.0,
+              "log_odds": -0.093
+            }
+          ]
+        },
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": 0.829,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['Q']",
+              "value": 0.008762169629335403,
+              "log_odds": 0.075
+            },
+            {
+              "feature": "strings.char['q']",
+              "value": 0.008361824788153172,
+              "log_odds": 0.058
+            },
+            {
+              "feature": "strings.char['j']",
+              "value": 0.008621842600405216,
+              "log_odds": 0.053
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": -0.469,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.388
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 1.0,
+              "log_odds": -0.052
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.014
+            }
+          ]
+        },
+        {
+          "reason": "Build-toolchain fingerprint (Rich header)",
+          "key": "rich",
+          "log_odds": -0.117,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "richheader.bucket[14]",
+              "value": 3.0,
+              "log_odds": -0.097
+            },
+            {
+              "feature": "richheader.bucket[29]",
+              "value": 17.0,
+              "log_odds": -0.047
+            },
+            {
+              "feature": "richheader.bucket[19]",
+              "value": -40.0,
+              "log_odds": -0.038
+            }
+          ]
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.098,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.033
+            },
+            {
+              "feature": "imports.library_bucket[51]",
+              "value": 0.0,
+              "log_odds": -0.024
+            },
+            {
+              "feature": "imports.library_bucket[100]",
+              "value": 1.0,
+              "log_odds": 0.021
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 0.314
+    },
+    "tamper": {
+      "tamper_score": 0.9986210330874609,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "injected strings",
+        "data-directory entries inconsistent with the rest of the file",
+        "an extra section that looks unused"
+      ]
+    }
+  },
+  {
+    "sha256": "066280bca35741f38f6bd96d0e581eb059c5527608d3a4c2e8ee4862222bf35b",
+    "family": "cosmu",
+    "edits": [
+      "forge_signature()"
+    ],
+    "baseline_score": 0.9339761252670121,
+    "foolproof_score": 0.9994594542286023,
+    "foolproof": {
+      "score": 0.999459454228581,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.359,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.124
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.742
+            },
+            {
+              "feature": "datadir.BASERELOC.size",
+              "value": 0.0,
+              "log_odds": 0.29
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.352,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.724
+            },
+            {
+              "feature": "header.address_of_entrypoint",
+              "value": 4096.0,
+              "log_odds": 0.178
+            },
+            {
+              "feature": "header.sizeof_image",
+              "value": 143360.0,
+              "log_odds": -0.144
+            }
+          ]
+        },
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": 1.29,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 5.0,
+              "log_odds": 1.218
+            },
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.314
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 1.0,
+              "log_odds": 0.235
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 0.659,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.entropy_bucket[41]",
+              "value": -9.698904037475586,
+              "log_odds": 0.32
+            },
+            {
+              "feature": "section.max_entropy",
+              "value": 5.128307819366455,
+              "log_odds": -0.233
+            },
+            {
+              "feature": "section.characteristics_bucket[44]",
+              "value": -1.0,
+              "log_odds": 0.147
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Suspicious string patterns (URLs, IPs, paths, registry...)",
+          "key": "strings_ioc",
+          "log_odds": -0.4,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.pattern[desktop]",
+              "value": 3.0,
+              "log_odds": 0.124
+            },
+            {
+              "feature": "strings.pattern[dos_msg]",
+              "value": 1.0,
+              "log_odds": -0.087
+            },
+            {
+              "feature": "strings.pattern[module]",
+              "value": 0.0,
+              "log_odds": -0.07
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.319,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 1707399424.0,
+              "log_odds": -0.171
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1707399424.0,
+              "log_odds": -0.154
+            },
+            {
+              "feature": "authenticode.chain_max_depth",
+              "value": 5.0,
+              "log_odds": 0.024
+            }
+          ]
+        },
+        {
+          "reason": "Imported Windows API functions",
+          "key": "import_funcs",
+          "log_odds": -0.306,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.function_bucket[639]",
+              "value": 0.0,
+              "log_odds": -0.08
+            },
+            {
+              "feature": "imports.function_bucket[960]",
+              "value": 0.0,
+              "log_odds": -0.034
+            },
+            {
+              "feature": "imports.function_bucket[637]",
+              "value": 0.0,
+              "log_odds": -0.028
+            }
+          ],
+          "evidence": []
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.153,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[30]",
+              "value": 0.0,
+              "log_odds": -0.036
+            },
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.031
+            },
+            {
+              "feature": "imports.library_bucket[100]",
+              "value": 0.0,
+              "log_odds": -0.018
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 1.0
+    },
+    "tamper": {
+      "tamper_score": 0.3066719644465152,
+      "tampered": false,
+      "threshold": 0.4884830176086612,
+      "looks_like": []
+    }
+  },
+  {
+    "sha256": "06a9c7600c524c841b1d0e51071f2de11db1987404d02547750d19baa6bb0095",
+    "family": "cosmu",
+    "edits": [
+      "overlay_append(nbytes=1019810)",
+      "inject_strings(nbytes=765183)",
+      "forge_signature()"
+    ],
+    "baseline_score": 0.4284506724497628,
+    "foolproof_score": 0.9994458496856284,
+    "foolproof": {
+      "score": 0.9994458496851734,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.705,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.603
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.763
+            },
+            {
+              "feature": "datadir.BASERELOC.size",
+              "value": 0.0,
+              "log_odds": 0.299
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.474,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.771
+            },
+            {
+              "feature": "header.address_of_entrypoint",
+              "value": 4096.0,
+              "log_odds": 0.248
+            },
+            {
+              "feature": "header.image_base",
+              "value": 4299161600.0,
+              "log_odds": 0.163
+            }
+          ]
+        },
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": 1.318,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 4.0,
+              "log_odds": 1.547
+            },
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.465
+            },
+            {
+              "feature": "pefilewarnings[81]",
+              "value": 1.0,
+              "log_odds": 0.133
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 0.784,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.characteristics_bucket[42]",
+              "value": -1.0,
+              "log_odds": 0.187
+            },
+            {
+              "feature": "section.characteristics_bucket[44]",
+              "value": -1.0,
+              "log_odds": 0.185
+            },
+            {
+              "feature": "section.entropy_bucket[19]",
+              "value": 0.0,
+              "log_odds": 0.147
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Entropy profile (packed / encrypted regions)",
+          "key": "entropy_profile",
+          "log_odds": -0.774,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "byteentropy[H11,b15]",
+              "value": 0.003480055369436741,
+              "log_odds": -0.075
+            },
+            {
+              "feature": "byteentropy[H5,b7]",
+              "value": 0.002127906074747443,
+              "log_odds": -0.047
+            },
+            {
+              "feature": "byteentropy[H13,b10]",
+              "value": 0.004544144030660391,
+              "log_odds": -0.034
+            }
+          ]
+        },
+        {
+          "reason": "Imported Windows API functions",
+          "key": "import_funcs",
+          "log_odds": -0.365,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.function_bucket[639]",
+              "value": 0.0,
+              "log_odds": -0.08
+            },
+            {
+              "feature": "imports.function_bucket[637]",
+              "value": 0.0,
+              "log_odds": -0.041
+            },
+            {
+              "feature": "imports.function_bucket[960]",
+              "value": 0.0,
+              "log_odds": -0.034
+            }
+          ],
+          "evidence": []
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.274,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 1700685568.0,
+              "log_odds": -0.16
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1700685568.0,
+              "log_odds": -0.094
+            },
+            {
+              "feature": "authenticode.chain_max_depth",
+              "value": 2.0,
+              "log_odds": -0.015
+            }
+          ]
+        },
+        {
+          "reason": "Byte-value distribution",
+          "key": "bytes",
+          "log_odds": -0.221,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "histogram[0x7a]",
+              "value": 0.0009497551363892853,
+              "log_odds": -0.172
+            },
+            {
+              "feature": "histogram[0x01]",
+              "value": 0.004615419544279575,
+              "log_odds": 0.103
+            },
+            {
+              "feature": "histogram[0xb6]",
+              "value": 0.00015991881082300097,
+              "log_odds": -0.071
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 1.0
+    },
+    "tamper": {
+      "tamper_score": 0.9994869155783359,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "injected strings",
+        "data-directory entries inconsistent with the rest of the file",
+        "injected blocks of readable text"
+      ]
+    }
+  },
+  {
+    "sha256": "086fc2709f661e3400143fff9bb9d0c7a3d235c9ec5d48c138a2c5fe39371b55",
+    "family": "cosmu",
+    "edits": [
+      "forge_signature()"
+    ],
+    "baseline_score": 0.917681537969418,
+    "foolproof_score": 0.9996942435304386,
+    "foolproof": {
+      "score": 0.9996942435304457,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.511,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.29
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.742
+            },
+            {
+              "feature": "datadir.BASERELOC.size",
+              "value": 0.0,
+              "log_odds": 0.288
+            }
+          ]
+        },
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": 1.586,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 6.0,
+              "log_odds": 1.439
+            },
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.315
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 1.0,
+              "log_odds": 0.27
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.326,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.738
+            },
+            {
+              "feature": "header.sizeof_image",
+              "value": 143360.0,
+              "log_odds": -0.175
+            },
+            {
+              "feature": "header.address_of_entrypoint",
+              "value": 4096.0,
+              "log_odds": 0.167
+            }
+          ]
+        },
+        {
+          "reason": "Byte-value distribution",
+          "key": "bytes",
+          "log_odds": 0.96,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "histogram[0x7a]",
+              "value": 0.0031895108986645937,
+              "log_odds": 0.206
+            },
+            {
+              "feature": "histogram[0x01]",
+              "value": 0.002231727819889784,
+              "log_odds": 0.177
+            },
+            {
+              "feature": "histogram[0x70]",
+              "value": 0.0015529105439782143,
+              "log_odds": 0.087
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.641,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1721603328.0,
+              "log_odds": -0.309
+            },
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 1721603328.0,
+              "log_odds": -0.29
+            },
+            {
+              "feature": "authenticode.chain_max_depth",
+              "value": 2.0,
+              "log_odds": -0.018
+            }
+          ]
+        },
+        {
+          "reason": "Suspicious string patterns (URLs, IPs, paths, registry...)",
+          "key": "strings_ioc",
+          "log_odds": -0.399,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.pattern[desktop]",
+              "value": 5.0,
+              "log_odds": 0.101
+            },
+            {
+              "feature": "strings.pattern[dos_msg]",
+              "value": 1.0,
+              "log_odds": -0.092
+            },
+            {
+              "feature": "strings.pattern[module]",
+              "value": 0.0,
+              "log_odds": -0.061
+            }
+          ]
+        },
+        {
+          "reason": "Imported Windows API functions",
+          "key": "import_funcs",
+          "log_odds": -0.309,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.function_bucket[639]",
+              "value": 0.0,
+              "log_odds": -0.074
+            },
+            {
+              "feature": "imports.function_bucket[960]",
+              "value": 0.0,
+              "log_odds": -0.033
+            },
+            {
+              "feature": "imports.function_bucket[637]",
+              "value": 0.0,
+              "log_odds": -0.029
+            }
+          ],
+          "evidence": []
+        },
+        {
+          "reason": "Data appended after the program (overlay)",
+          "key": "overlay",
+          "log_odds": -0.18,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.overlay_entropy",
+              "value": 7.345236778259277,
+              "log_odds": -0.108
+            },
+            {
+              "feature": "section.overlay_size",
+              "value": 532.0,
+              "log_odds": -0.07
+            },
+            {
+              "feature": "section.overlay_size_ratio",
+              "value": 0.004946996457874775,
+              "log_odds": -0.003
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 1.0
+    },
+    "tamper": {
+      "tamper_score": 0.18550926422951744,
+      "tampered": false,
+      "threshold": 0.4884830176086612,
+      "looks_like": []
+    }
+  },
+  {
+    "sha256": "089553a0b995c4e7a6a198454e685bf8a793b2badfb52ed86c9d4316f2b5e3b5",
+    "family": "expiro",
+    "edits": [
+      "forge_signature()",
+      "inject_strings(nbytes=549462)"
+    ],
+    "baseline_score": 0.8030385424812602,
+    "foolproof_score": 0.9998532355480132,
+    "foolproof": {
+      "score": 0.999853235547979,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": 2.197,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 1.0,
+              "log_odds": 1.729
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 3.0,
+              "log_odds": 0.494
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.014
+            }
+          ]
+        },
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 1.964,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.482
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.512
+            },
+            {
+              "feature": "datadir.IAT.size",
+              "value": 1848.0,
+              "log_odds": -0.308
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.099,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.725
+            },
+            {
+              "feature": "header.dll_characteristic:TERMINAL_SERVER_AWARE",
+              "value": 1.0,
+              "log_odds": 0.1
+            },
+            {
+              "feature": "header.image_base",
+              "value": 5368709120.0,
+              "log_odds": 0.084
+            }
+          ]
+        },
+        {
+          "reason": "Section layout (names, sizes, entropy, permissions)",
+          "key": "sections",
+          "log_odds": 0.643,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.vsize_bucket[5]",
+              "value": -1515520.0,
+              "log_odds": 0.38
+            },
+            {
+              "feature": "section.size_bucket[5]",
+              "value": -1511424.0,
+              "log_odds": 0.217
+            },
+            {
+              "feature": "section.n_rx",
+              "value": 2.0,
+              "log_odds": 0.109
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Character mix inside strings",
+          "key": "strings_charset",
+          "log_odds": -0.725,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "strings.char['Q']",
+              "value": 0.0007685588789172471,
+              "log_odds": -0.158
+            },
+            {
+              "feature": "strings.char[' ']",
+              "value": 0.06406892836093903,
+              "log_odds": -0.079
+            },
+            {
+              "feature": "strings.char['p']",
+              "value": 0.01989312469959259,
+              "log_odds": -0.068
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": -0.155,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": 95727864.0,
+              "log_odds": -0.186
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1680237312.0,
+              "log_odds": 0.102
+            },
+            {
+              "feature": "authenticode.empty_program_name",
+              "value": 1.0,
+              "log_odds": -0.054
+            }
+          ]
+        },
+        {
+          "reason": "Build-toolchain fingerprint (Rich header)",
+          "key": "rich",
+          "log_odds": -0.092,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "richheader.bucket[5]",
+              "value": -74.0,
+              "log_odds": -0.069
+            },
+            {
+              "feature": "richheader.bucket[9]",
+              "value": 23.0,
+              "log_odds": -0.041
+            },
+            {
+              "feature": "richheader.bucket[21]",
+              "value": 379.0,
+              "log_odds": 0.016
+            }
+          ]
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.048,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[51]",
+              "value": 1.0,
+              "log_odds": 0.05
+            },
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.033
+            },
+            {
+              "feature": "imports.library_bucket[30]",
+              "value": 1.0,
+              "log_odds": -0.024
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 1.0
+    },
+    "tamper": {
+      "tamper_score": 0.9998773505560886,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "data appended after the end of the program",
+        "injected strings",
+        "data-directory entries inconsistent with the rest of the file"
+      ]
+    }
+  },
+  {
+    "sha256": "08c688e4d217b252a25843835b99448449accb6607790187d5debbcb637667e8",
+    "family": null,
+    "edits": [
+      "forge_signature()",
+      "overlay_append(nbytes=18514)",
+      "inject_strings(nbytes=17215)",
+      "edit_header()"
+    ],
+    "baseline_score": 0.9201238062323058,
+    "foolproof_score": 0.999810433950986,
+    "foolproof": {
+      "score": 0.9998104339514751,
+      "verdict": "malicious",
+      "threshold": 0.9410293177441102,
+      "pushes_malicious": [
+        {
+          "reason": "Data directories (resources, relocations, TLS, certificate table)",
+          "key": "datadirs",
+          "log_odds": 2.572,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "datadir.SECURITY.size",
+              "value": 8192.0,
+              "log_odds": 1.192
+            },
+            {
+              "feature": "datadir.EXPORT.size",
+              "value": 0.0,
+              "log_odds": 0.73
+            },
+            {
+              "feature": "datadir.IAT.size",
+              "value": 1048.0,
+              "log_odds": 0.275
+            }
+          ]
+        },
+        {
+          "reason": "PE header fields (timestamp, versions, sizes, flags)",
+          "key": "header",
+          "log_odds": 1.17,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "header.characteristic:DLL",
+              "value": 0.0,
+              "log_odds": 0.704
+            },
+            {
+              "feature": "header.sizeof_stack_reserve",
+              "value": 2000000.0,
+              "log_odds": 0.095
+            },
+            {
+              "feature": "header.image_base",
+              "value": 5368709120.0,
+              "log_odds": 0.095
+            }
+          ]
+        },
+        {
+          "reason": "Digital signature (Authenticode)",
+          "key": "signature",
+          "log_odds": 0.817,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "authenticode.signing_time_diff",
+              "value": -32702912.0,
+              "log_odds": 0.79
+            },
+            {
+              "feature": "authenticode.num_certs",
+              "value": 2.0,
+              "log_odds": 0.077
+            },
+            {
+              "feature": "authenticode.latest_signing_time",
+              "value": 1694687488.0,
+              "log_odds": -0.069
+            }
+          ]
+        },
+        {
+          "reason": "Entropy profile (packed / encrypted regions)",
+          "key": "entropy_profile",
+          "log_odds": 0.621,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "byteentropy[H5,b15]",
+              "value": 8.947699825512245e-06,
+              "log_odds": 0.056
+            },
+            {
+              "feature": "byteentropy[H11,b15]",
+              "value": 5.0632621423574165e-05,
+              "log_odds": 0.032
+            },
+            {
+              "feature": "byteentropy[H2,b10]",
+              "value": 4.970944473825512e-07,
+              "log_odds": -0.026
+            }
+          ]
+        }
+      ],
+      "pushes_benign": [
+        {
+          "reason": "Malformed PE structure (parser warnings)",
+          "key": "warnings",
+          "log_odds": -0.521,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "pefilewarnings[67]",
+              "value": 0.0,
+              "log_odds": -0.444
+            },
+            {
+              "feature": "pefilewarnings[87]",
+              "value": 1.0,
+              "log_odds": -0.054
+            },
+            {
+              "feature": "pefilewarnings[36]",
+              "value": 0.0,
+              "log_odds": -0.018
+            }
+          ]
+        },
+        {
+          "reason": "Imported libraries (DLLs)",
+          "key": "import_libs",
+          "log_odds": -0.137,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "imports.library_bucket[201]",
+              "value": 0.0,
+              "log_odds": -0.038
+            },
+            {
+              "feature": "imports.library_bucket[30]",
+              "value": 1.0,
+              "log_odds": -0.023
+            },
+            {
+              "feature": "imports.library_bucket[51]",
+              "value": 0.0,
+              "log_odds": -0.021
+            }
+          ]
+        },
+        {
+          "reason": "Data appended after the program (overlay)",
+          "key": "overlay",
+          "log_odds": -0.111,
+          "attacker_controllable": true,
+          "top_features": [
+            {
+              "feature": "section.overlay_entropy",
+              "value": 7.98572301864624,
+              "log_odds": -0.266
+            },
+            {
+              "feature": "section.overlay_size",
+              "value": 6777926.0,
+              "log_odds": 0.192
+            },
+            {
+              "feature": "section.overlay_size_ratio",
+              "value": 0.9624840021133423,
+              "log_odds": -0.037
+            }
+          ]
+        },
+        {
+          "reason": "File-format magic bytes",
+          "key": "magic",
+          "log_odds": -0.0,
+          "attacker_controllable": false,
+          "top_features": [
+            {
+              "feature": "general.start_byte2",
+              "value": 144.0,
+              "log_odds": 0.001
+            },
+            {
+              "feature": "general.start_byte3",
+              "value": 0.0,
+              "log_odds": -0.001
+            },
+            {
+              "feature": "general.start_byte1",
+              "value": 90.0,
+              "log_odds": -0.0
+            }
+          ]
+        }
+      ],
+      "benign_evidence_attacker_controllable_share": 0.322
+    },
+    "tamper": {
+      "tamper_score": 0.9753563427535434,
+      "tampered": true,
+      "threshold": 0.4884830176086612,
+      "looks_like": [
+        "data-directory entries inconsistent with the rest of the file",
+        "a certificate table that doesn't fit the file (possible copied signature)",
+        "data appended after the end of the program"
+      ]
+    }
+  }
+]

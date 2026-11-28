@@ -5,6 +5,7 @@ dicts, not the .npy rows. Selection is deterministic: a record is picked when
 int(sha256[:8], 16) % modulus == 0, so the same files are chosen on every run.
 
   test_malware.jsonl   attack targets       test weeks, malicious, 1/20
+  test_benign.jsonl    tamper-detector eval test weeks, benign, 1/20
   donors_benign.jsonl  benign donor pool    train FIT weeks only, benign, 1/25
   train_malware.jsonl  adv-training seeds   train FIT weeks only, malicious, 1/5
   train_benign.jsonl   benign augmentation  train FIT weeks only, benign, 1/5
@@ -78,6 +79,7 @@ def main() -> int:
     val_week = newest_member(train_zip)   # train.py validates on the newest week
     print(dump(test_zip, [
         ("test_malware.jsonl", lambda m, r: r.get("label") == 1 and _pick(r["sha256"], 20)),
+        ("test_benign.jsonl", lambda m, r: r.get("label") == 0 and _pick(r["sha256"], 20)),
     ]))
     print(dump(train_zip, [
         ("donors_benign.jsonl",
