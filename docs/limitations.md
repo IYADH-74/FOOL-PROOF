@@ -67,7 +67,26 @@ files.
 - Hashed features (imports, sections) are mapped back to names only when the raw
   record is available. Collisions mean one bucket can hold several names.
 
-## 6. Engineering
+## 6. Parsing real, untrusted files
+- Real malware routinely corrupts its own PE headers on purpose, to break static
+  analysis tools -- that is itself an evasion trick, not an edge case. The parser
+  (`foolproof/vectors.py:resilient_raw_features`) extracts each of the 12 feature
+  groups independently, so one group breaking on a malformed field never loses the
+  other 11; the UI and `score_file.py` say exactly which group(s) degraded instead
+  of failing silently or crashing.
+- A file that can't be parsed at all (empty, not a PE, or too corrupted for any
+  structure to survive) is still scored on whatever byte-level signal remains
+  (size, entropy, strings): in practice it scores as suspicious, because it looks
+  nothing like the legitimate software the model was trained on. That is a useful
+  side effect, not a guaranteed detection: it was never specifically validated
+  against real, deliberately-corrupted malware samples (the project never handles
+  real malware binaries -- see `docs/threat_model.md`), only against synthetic
+  malformed/truncated/non-PE test files built to exercise the same code paths.
+- Nothing is ever executed or sandboxed. A file engineered to defeat *this specific*
+  static parser (as opposed to merely corrupting it) would not be caught by this
+  safeguard; only by the model actually scoring whatever features did survive.
+
+## 7. Engineering
 - Single machine, CPU LightGBM, one seed per stage. No confidence intervals: the
   attack-evaluation sets are hundreds of samples, so single-point differences of a
   few percent are noise.

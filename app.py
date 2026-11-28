@@ -6,7 +6,6 @@ Works offline from a fresh clone: models/ + demo/ (EMBER feature records, no bin
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +15,7 @@ import streamlit as st
 from foolproof import config, explain, tamper
 from foolproof.attack.search import Oracle, attack
 from foolproof.model import Detector, baseline
-from foolproof.vectors import vectorize, vectorize_file
+from foolproof.vectors import vectorize, vectorize_bytes, vectorize_file
 
 st.set_page_config(page_title="FoolProof", page_icon="🛡️", layout="wide")
 
@@ -213,28 +212,31 @@ with tab2:
 # ---------------------------------------------------------------- 3. legit
 with tab3:
     st.subheader("A real, legitimate program from this computer")
-    st.caption("The file is only read and parsed (thrember); it is never executed or modified. Use legitimate files only.")
+    st.caption("The file is only read and parsed (thrember) in memory; nothing is ever written to disk, "
+               "executed or modified. Use legitimate files only -- this demo is not a sandbox.")
     path = st.text_input("Path to a Windows program (.exe / .dll)", r"C:\Windows\System32\notepad.exe")
     up = st.file_uploader("...or upload a legitimate program", type=["exe", "dll"])
-    src = None
+    name, bytez = None, None
     if up is not None:
-        tmp = config.REPO / "logs" / re.sub(r"[^\w.-]", "_", up.name)
-        tmp.parent.mkdir(exist_ok=True)
-        tmp.write_bytes(up.getvalue())
-        src = tmp
+        name, bytez = up.name, up.getvalue()          # kept in memory only; never written to disk
     elif path and Path(path).is_file():
-        src = Path(path)
-    if src and st.button("🔎 Scan this file", type="primary"):
+        name, bytez = Path(path).name, Path(path).read_bytes()
+    if name and st.button("🔎 Scan this file", type="primary"):
         try:
-            x, raw = vectorize_file(src)
-            st.session_state["scan"] = (str(src), x, raw)
-        except Exception as exc:  # noqa: BLE001
-            st.error(f"Could not parse {src.name} as a PE file: {exc}")
+            x, raw, warnings = vectorize_bytes(bytez)
+            st.session_state["scan"] = (name, x, raw, warnings)
+        except ValueError as exc:  # only raised for an over-the-limit file; malformed PEs degrade instead
+            st.error(f"Could not read {name}: {exc}")
     scan = st.session_state.get("scan")
     if scan:
-        name, x, raw = scan
+        name, x, raw, warnings = scan
         st.markdown(f"**{Path(name).name}**, {kb(raw['general']['size'])}, "
                     f"{'signed' if (raw.get('authenticode') or {}).get('num_certs') else 'unsigned'}")
+        if warnings:
+            st.warning(f"⚠ Could not fully parse this file as a PE: {len(warnings)} feature group(s) "
+                       f"degraded ({', '.join(warnings)}). A file this malformed is itself suspicious -- "
+                       "real malware often corrupts its own headers to break static-analysis tools -- "
+                       "so the verdict below is still computed, on whatever structure did parse.")
         c1, c2 = st.columns(2)
         c1.markdown(verdict_badge(float(b.predict(x)[0]), b.threshold, "Baseline"), unsafe_allow_html=True)
         c2.markdown(verdict_badge(float(fp.predict(x)[0]), fp.threshold, "FoolProof"), unsafe_allow_html=True)
