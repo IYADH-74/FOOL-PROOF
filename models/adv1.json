@@ -1,0 +1,17 @@
+{
+  "name": "adv1",
+  "model_files": [
+    "adv1.txt"
+  ],
+  "weights": [
+    1.0
+  ],
+  "threshold": 0.943211688650728,
+  "info": {
+    "fit_rows": 65093,
+    "fit_malicious": 34132,
+    "monotone": false,
+    "train_seconds": 114.1,
+    "trees": 404
+  }
+}

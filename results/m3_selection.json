@@ -1,0 +1,223 @@
+{
+  "rule": "max validation detection under attack, s.t. clean val TPR >= baseline - 0.05",
+  "attack_budget": {
+    "max_queries": 300,
+    "max_ops": 10
+  },
+  "selected": "adv2_mono",
+  "candidates": [
+    {
+      "name": "baseline",
+      "threshold": 0.9452473284252273,
+      "val_clean_tpr": 0.8909,
+      "val_fpr": 0.005,
+      "val_attacked_malware_n": 449,
+      "val_detection_under_attack": 0.008908685968819599,
+      "val_curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.8819599109131403
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.7282850779510023
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.2561247216035635
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.035634743875278395
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.008908685968819599
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.008908685968819599
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.008908685968819599
+        }
+      ],
+      "info": {}
+    },
+    {
+      "name": "adv1",
+      "threshold": 0.943211688650728,
+      "val_clean_tpr": 0.8981,
+      "val_fpr": 0.005,
+      "val_attacked_malware_n": 449,
+      "val_detection_under_attack": 0.47884187082405344,
+      "val_curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.8841870824053452
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.8351893095768375
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.7728285077951003
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.6592427616926503
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.48552338530066813
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.47884187082405344
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.47884187082405344
+        }
+      ],
+      "info": {
+        "fit_rows": 65093,
+        "fit_malicious": 34132,
+        "monotone": false,
+        "train_seconds": 114.1,
+        "trees": 404
+      }
+    },
+    {
+      "name": "adv2",
+      "threshold": 0.9400700305744311,
+      "val_clean_tpr": 0.9119,
+      "val_fpr": 0.005,
+      "val_attacked_malware_n": 449,
+      "val_detection_under_attack": 0.7973273942093542,
+      "val_curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.888641425389755
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.8752783964365256
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.8552338530066815
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.8307349665924276
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.8062360801781737
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.7973273942093542
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.7973273942093542
+        }
+      ],
+      "info": {
+        "fit_rows": 71068,
+        "fit_malicious": 40107,
+        "monotone": false,
+        "train_seconds": 127.8,
+        "trees": 435
+      }
+    },
+    {
+      "name": "adv2_mono",
+      "threshold": 0.9410293177441102,
+      "val_clean_tpr": 0.9074,
+      "val_fpr": 0.005,
+      "val_attacked_malware_n": 449,
+      "val_detection_under_attack": 0.8151447661469933,
+      "val_curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.89086859688196
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.8752783964365256
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.8641425389755011
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.8396436525612472
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.821826280623608
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.8173719376391982
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.8151447661469933
+        }
+      ],
+      "info": {
+        "fit_rows": 71068,
+        "fit_malicious": 40107,
+        "monotone": true,
+        "train_seconds": 171.2,
+        "trees": 570
+      }
+    },
+    {
+      "name": "ens",
+      "threshold": 0.9414943726813986,
+      "val_clean_tpr": 0.8976,
+      "val_fpr": 0.005,
+      "val_attacked_malware_n": 449,
+      "val_detection_under_attack": 0.024498886414253896,
+      "val_curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.8841870824053452
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.8151447661469933
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.38530066815144765
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.0935412026726058
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.024498886414253896
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.024498886414253896
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.024498886414253896
+        }
+      ],
+      "info": {}
+    }
+  ]
+}

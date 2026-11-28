@@ -37,7 +37,7 @@ def _one(job):
             "evaded": res.evaded, "queries": res.queries,
             "ops": [str(o) for o in res.ops], "op_names": [o.name for o in res.ops],
             "trace": res.score_trace,
-            "final_raw": res.final_raw if res.evaded else None}
+            "final_raw": res.final_raw}
 
 
 def run(model_files: list[str], threshold: float, targets: list[dict], donors: list[dict],

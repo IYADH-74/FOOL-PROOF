@@ -42,7 +42,7 @@ This is still an **approximation of a binary attacker**:
 | `inject_strings` | Append a block of benign text (licence, resources) | strings (count, length, printable dist, regex counts), histogram, size, overlay | Data only | Text distribution = donor's printable distribution |
 | `edit_header` | Copy timestamp, checksum, linker/image/OS version fields from a benign file | header | These fields are informational for EXEs (checksum is only enforced for drivers/boot DLLs) | Subsystem/machine fields are never touched |
 | `swap_richheader` | Replace the undocumented Rich header with a benign file's | richheader | Not used by the loader | |
-| `forge_signature` | Attach a benign file's certificate table (signature will NOT verify) | authenticode, datadirectories.SECURITY, size | Windows runs unsigned or badly-signed EXEs (outside of enforced policies) | EMBER features describe the certificate structure, never validity, which is exactly the weakness this models |
+| `forge_signature` | Attach a benign file's certificate table to an **unsigned** file (signature will NOT verify) | authenticode, datadirectories.SECURITY, size | Windows runs unsigned or badly-signed EXEs (outside of enforced policies) | EMBER features describe the certificate structure, never validity, which is exactly the weakness this models. Already-signed files are left alone |
 
 **Not allowed** (would change behaviour or need a real binary rewriter): removing or renaming
 imports, editing code, changing the entry point, packing/unpacking, deleting sections.

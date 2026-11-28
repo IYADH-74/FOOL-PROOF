@@ -25,8 +25,11 @@ def robustness_curve(curves: dict[str, tuple[list[int], list[float]]], path: Pat
         ax.plot(xs, pct, color=c, lw=2, marker="o", ms=5, mec=SURFACE, mew=1.5, label=name)
         ax.annotate(f"{name}  {pct[-1]:.1f}%", (xs[-1], pct[-1]), xytext=(8, 0),
                     textcoords="offset points", va="center", fontsize=9, color=INK)
-        ax.annotate(f"{pct[0]:.1f}%", (xs[0], pct[0]), xytext=(0, 8),
-                    textcoords="offset points", ha="left", fontsize=8, color=MUTED)
+        if i == 0:  # one start label: clean detection of every series, no overlap
+            start = " / ".join(f"{100 * v[1][0]:.1f}%" for v in curves.values())
+            top = max(100 * v[1][0] for v in curves.values())
+            ax.annotate(f"no attack: {start}", (xs[0], top), xytext=(0, 8),
+                        textcoords="offset points", ha="left", fontsize=8, color=MUTED)
     ax.set_xscale("symlog", linthresh=10)
     xs0 = next(iter(curves.values()))[0]
     ax.set_xticks(xs0)

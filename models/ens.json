@@ -1,0 +1,13 @@
+{
+  "name": "ens",
+  "model_files": [
+    "baseline.txt",
+    "adv2.txt"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "threshold": 0.9414943726813986,
+  "info": {}
+}

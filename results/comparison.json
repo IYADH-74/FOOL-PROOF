@@ -1,0 +1,201 @@
+{
+  "baseline": {
+    "threshold": 0.9452473284252273,
+    "model_files": [
+      "baseline.txt"
+    ],
+    "weights": [
+      1.0
+    ],
+    "test": {
+      "n": 40000,
+      "roc_auc": 0.9962213699999999,
+      "tpr": 0.8806,
+      "fpr": 0.0032,
+      "false_positives": 64,
+      "benign_n": 20000
+    },
+    "challenge_holdout": {
+      "all": {
+        "n": 3158,
+        "caught": 0.7222925902469918
+      },
+      "pe_only": {
+        "n": 2106,
+        "caught": 0.5906932573599241
+      },
+      "Win64": {
+        "n": 650,
+        "caught": 0.14307692307692307
+      },
+      "Win32": {
+        "n": 1121,
+        "caught": 0.7743086529884032
+      },
+      "Dot_Net": {
+        "n": 335,
+        "caught": 0.844776119402985
+      },
+      "non_pe": {
+        "n": 1052,
+        "caught": 0.9857414448669202
+      }
+    },
+    "attack": {
+      "n_targets": 521,
+      "threshold": 0.9452473284252273,
+      "budget": {
+        "max_queries": 300,
+        "max_ops": 10,
+        "beam": 8
+      },
+      "curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.8886756238003839
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.6813819577735125
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.22840690978886757
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.04030710172744722
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.003838771593090211
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.003838771593090211
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.003838771593090211
+        }
+      ],
+      "clean_detection_rate": 0.8886756238003839,
+      "detection_rate_under_attack": 0.003838771593090211,
+      "initially_detected": 463,
+      "evaded_after_attack": 461,
+      "evasion_rate_of_detected": 0.9956803455723542,
+      "median_queries_to_evade": 17.0,
+      "median_ops_to_evade": 2.0,
+      "operator_use_in_successful_attacks": {
+        "forge_signature": 373,
+        "inject_strings": 253,
+        "edit_header": 152,
+        "add_section": 133,
+        "add_imports": 121,
+        "overlay_append": 111,
+        "swap_richheader": 97,
+        "overlay_random": 19
+      }
+    }
+  },
+  "foolproof": {
+    "threshold": 0.9410293177441102,
+    "model_files": [
+      "adv2_mono.txt"
+    ],
+    "weights": [
+      1.0
+    ],
+    "test": {
+      "n": 40000,
+      "roc_auc": 0.9966477,
+      "tpr": 0.8939,
+      "fpr": 0.0042,
+      "false_positives": 84,
+      "benign_n": 20000
+    },
+    "challenge_holdout": {
+      "all": {
+        "n": 3158,
+        "caught": 0.7653578214059531
+      },
+      "pe_only": {
+        "n": 2106,
+        "caught": 0.6524216524216524
+      },
+      "Win64": {
+        "n": 650,
+        "caught": 0.15692307692307692
+      },
+      "Win32": {
+        "n": 1121,
+        "caught": 0.8733273862622658
+      },
+      "Dot_Net": {
+        "n": 335,
+        "caught": 0.8746268656716418
+      },
+      "non_pe": {
+        "n": 1052,
+        "caught": 0.9914448669201521
+      }
+    },
+    "attack": {
+      "n_targets": 521,
+      "threshold": 0.9410293177441102,
+      "budget": {
+        "max_queries": 300,
+        "max_ops": 10,
+        "beam": 8
+      },
+      "curve": [
+        {
+          "budget_queries": 0,
+          "detection_rate": 0.8925143953934741
+        },
+        {
+          "budget_queries": 10,
+          "detection_rate": 0.8522072936660269
+        },
+        {
+          "budget_queries": 25,
+          "detection_rate": 0.8195777351247601
+        },
+        {
+          "budget_queries": 50,
+          "detection_rate": 0.8080614203454894
+        },
+        {
+          "budget_queries": 100,
+          "detection_rate": 0.781190019193858
+        },
+        {
+          "budget_queries": 200,
+          "detection_rate": 0.7735124760076776
+        },
+        {
+          "budget_queries": 300,
+          "detection_rate": 0.7735124760076776
+        }
+      ],
+      "clean_detection_rate": 0.8925143953934741,
+      "detection_rate_under_attack": 0.7735124760076776,
+      "initially_detected": 465,
+      "evaded_after_attack": 62,
+      "evasion_rate_of_detected": 0.13333333333333333,
+      "median_queries_to_evade": 17.0,
+      "median_ops_to_evade": 2.0,
+      "operator_use_in_successful_attacks": {
+        "add_section": 49,
+        "swap_richheader": 39,
+        "edit_header": 35,
+        "overlay_append": 35,
+        "overlay_random": 27,
+        "inject_strings": 14,
+        "forge_signature": 13,
+        "add_imports": 2
+      }
+    },
+    "selected_candidate": "adv2_mono"
+  }
+}

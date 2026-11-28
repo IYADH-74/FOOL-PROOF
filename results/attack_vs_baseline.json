@@ -21,40 +21,40 @@
     },
     {
       "budget_queries": 50,
-      "detection_rate": 0.026871401151631478
+      "detection_rate": 0.04030710172744722
     },
     {
       "budget_queries": 100,
-      "detection_rate": 0.0
+      "detection_rate": 0.003838771593090211
     },
     {
       "budget_queries": 200,
-      "detection_rate": 0.0
+      "detection_rate": 0.003838771593090211
     },
     {
       "budget_queries": 300,
-      "detection_rate": 0.0
+      "detection_rate": 0.003838771593090211
     }
   ],
   "clean_detection_rate": 0.8886756238003839,
-  "detection_rate_under_attack": 0.0,
+  "detection_rate_under_attack": 0.003838771593090211,
   "initially_detected": 463,
-  "evaded_after_attack": 463,
-  "evasion_rate_of_detected": 1.0,
+  "evaded_after_attack": 461,
+  "evasion_rate_of_detected": 0.9956803455723542,
   "median_queries_to_evade": 17.0,
   "median_ops_to_evade": 2.0,
   "operator_use_in_successful_attacks": {
-    "forge_signature": 396,
-    "inject_strings": 254,
-    "edit_header": 151,
-    "add_section": 126,
-    "add_imports": 113,
-    "overlay_append": 104,
-    "swap_richheader": 96,
-    "overlay_random": 18
+    "forge_signature": 373,
+    "inject_strings": 253,
+    "edit_header": 152,
+    "add_section": 133,
+    "add_imports": 121,
+    "overlay_append": 111,
+    "swap_richheader": 97,
+    "overlay_random": 19
   },
   "model": "baseline",
   "targets": "held-out Win64 TEST malware (rawdump: sha256 % 20 == 0)",
   "n_donors": 1206,
-  "seconds": 14.0
+  "seconds": 13.1
 }

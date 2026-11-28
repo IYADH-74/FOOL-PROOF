@@ -234,6 +234,8 @@ def forge_signature(r: dict, donor: dict, cert_bytes: int = 8192) -> dict:
     da = donor.get("authenticode") or {}
     if not da or not da.get("num_certs"):
         return r
+    if (r.get("authenticode") or {}).get("num_certs"):
+        return r          # already signed: attaching a second table is not modelled
     a = dict(da)
     ts = (r.get("header") or {}).get("coff", {}).get("timestamp", 0)
     if a.get("latest_signing_time"):

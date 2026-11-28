@@ -1,0 +1,17 @@
+{
+  "name": "adv2_mono",
+  "model_files": [
+    "adv2_mono.txt"
+  ],
+  "weights": [
+    1.0
+  ],
+  "threshold": 0.9410293177441102,
+  "info": {
+    "fit_rows": 71068,
+    "fit_malicious": 40107,
+    "monotone": true,
+    "train_seconds": 171.2,
+    "trees": 570
+  }
+}

@@ -7,6 +7,7 @@ int(sha256[:8], 16) % modulus == 0, so the same files are chosen on every run.
   test_malware.jsonl   attack targets       test weeks, malicious, 1/20
   donors_benign.jsonl  benign donor pool    train FIT weeks only, benign, 1/25
   train_malware.jsonl  adv-training seeds   train FIT weeks only, malicious, 1/5
+  train_benign.jsonl   benign augmentation  train FIT weeks only, benign, 1/5
   val_malware.jsonl    model selection      validation week (newest), malicious, 1/10
 
 Heavy, label-adjacent fields (caps/ttps/mbc/behavior...) are dropped.
@@ -83,6 +84,8 @@ def main() -> int:
          lambda m, r: m != val_week and r.get("label") == 0 and _pick(r["sha256"], 25)),
         ("train_malware.jsonl",
          lambda m, r: m != val_week and r.get("label") == 1 and _pick(r["sha256"], 5)),
+        ("train_benign.jsonl",
+         lambda m, r: m != val_week and r.get("label") == 0 and _pick(r["sha256"], 5)),
         ("val_malware.jsonl",
          lambda m, r: m == val_week and r.get("label") == 1 and _pick(r["sha256"], 10)),
     ]))
