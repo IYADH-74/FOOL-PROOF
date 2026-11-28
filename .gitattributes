@@ -1,0 +1,7 @@
+# LightGBM model files record exact byte offsets: any line-ending conversion corrupts them.
+models/*.txt binary
+# Data bundles / frozen lists: keep byte-exact.
+demo/*.jsonl binary
+splits/*.txt binary
+results/*.jsonl binary
+*.png binary
