@@ -86,7 +86,9 @@ def main(argv: list[str] | None = None) -> int:
                      key=lambda i: i.filename)
     cache = a.out.with_suffix(".members")
     cache.mkdir(parents=True, exist_ok=True)
-    for k in [int(x) for x in a.members.split(",")]:
+    wanted = (range(len(members)) if a.members == "all"
+              else [int(x) for x in a.members.split(",")])
+    for k in wanted:
         info = members[k]
         dst = cache / info.filename
         if dst.exists():

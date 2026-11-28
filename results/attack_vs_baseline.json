@@ -1,0 +1,60 @@
+{
+  "n_targets": 521,
+  "threshold": 0.9452473284252273,
+  "budget": {
+    "max_queries": 300,
+    "max_ops": 10,
+    "beam": 8
+  },
+  "curve": [
+    {
+      "budget_queries": 0,
+      "detection_rate": 0.8886756238003839
+    },
+    {
+      "budget_queries": 10,
+      "detection_rate": 0.6813819577735125
+    },
+    {
+      "budget_queries": 25,
+      "detection_rate": 0.22840690978886757
+    },
+    {
+      "budget_queries": 50,
+      "detection_rate": 0.026871401151631478
+    },
+    {
+      "budget_queries": 100,
+      "detection_rate": 0.0
+    },
+    {
+      "budget_queries": 200,
+      "detection_rate": 0.0
+    },
+    {
+      "budget_queries": 300,
+      "detection_rate": 0.0
+    }
+  ],
+  "clean_detection_rate": 0.8886756238003839,
+  "detection_rate_under_attack": 0.0,
+  "initially_detected": 463,
+  "evaded_after_attack": 463,
+  "evasion_rate_of_detected": 1.0,
+  "median_queries_to_evade": 17.0,
+  "median_ops_to_evade": 2.0,
+  "operator_use_in_successful_attacks": {
+    "forge_signature": 396,
+    "inject_strings": 254,
+    "edit_header": 151,
+    "add_section": 126,
+    "add_imports": 113,
+    "overlay_append": 104,
+    "swap_richheader": 96,
+    "overlay_random": 18
+  },
+  "model": "baseline",
+  "targets": "held-out Win64 TEST malware (rawdump: sha256 % 20 == 0)",
+  "n_donors": 1206,
+  "seconds": 14.0
+}
