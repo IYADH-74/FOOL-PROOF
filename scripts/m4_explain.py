@@ -94,8 +94,9 @@ def main() -> int:
          "EMBER2024 Win64 test split. A false positive means falsely accusing legitimate software._", "",
          f"- FoolProof flags **{len(fp_idx)} unique benign files** of {n_benign_files:,} "
          f"({pct(len(fp_idx) / max(1, n_benign_files))}) at its validation threshold {fp_det.threshold:.3f} "
-         f"({n_fp_rows} of {int((yte == 0).sum()):,} rows: the test split lists most files twice, "
-         "and duplicates share label and score, so rates are unchanged).",
+         + (f"({n_fp_rows} of {int((yte == 0).sum()):,} rows: duplicate rows share label and score, "
+          "so rates are unchanged)." if n_fp_rows != len(fp_idx) else
+          f"(test rows are unique files)."),
          f"- The baseline also flags {int((s_base >= base.threshold).sum())} of these same files.",
          f"- {int((tsc >= T.threshold).sum())} of them also trip the tamper signal.",
          "- Most common top reason:"]
@@ -126,6 +127,10 @@ def main() -> int:
         x = vectorize(r["final_raw"])
         ex_b.append((r, explain.explain(fb, x, fp_det.threshold, raw=r["final_raw"]), T.explain(x)))
     caught_by_tamper = sum(t["tampered"] for _, _, t in ex_b)
+    tm["test"]["attacked_still_evading_foolproof"] = len(ev)
+    tm["test"]["attacked_still_evading_flagged_by_tamper"] = int(caught_by_tamper)
+    tm["test"]["n_attacked_vs_foolproof"] = len(rows_f)
+    (R / "tamper_metrics.json").write_text(json.dumps(tm, indent=2), encoding="utf-8")
     L += ["", f"## 2. Attacked malware that still evades FoolProof: {len(ev)} of {len(rows_f)}",
           "", f"Same attacker as M2 (<= {ATTACK['max_queries']} queries, <= {ATTACK['max_ops']} edits). "
           f"**{caught_by_tamper} of these {len(ev)} are still flagged by the tamper signal**, so an analyst "

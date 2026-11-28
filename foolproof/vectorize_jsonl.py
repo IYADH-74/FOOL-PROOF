@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import logging
 import shutil
 import sys
@@ -51,6 +52,8 @@ from vectorize import (  # noqa: E402
 log = logging.getLogger("ml.vectorize_jsonl")  # handlers attached in main()
 
 CHUNK = 10_000  # rows per staging -> .npy copy
+# FoolProof: cheap sha256 grab so duplicate records can be skipped before json.loads.
+SHA_RE = re.compile(rb'"sha256":\s*"([0-9a-fA-F]{64})"')
 
 
 def free_gb(path: Path) -> float:
@@ -70,7 +73,7 @@ def write_feature_names(out: Path) -> None:
 
 def stream_split(zpath: Path, out: Path, split: str, extractor,
                  limit: int | None, member_stride: int, record_stride: int,
-                 meta_fields: list[str]) -> int:
+                 meta_fields: list[str], unique: bool = False) -> int:
     """Flatten one archive into X_<split>.npy / y_<split>.npy / meta_<split>.jsonl."""
     if member_stride < 1 or record_stride < 1:
         log.error("--member-stride and --record-stride must be >= 1")
@@ -81,6 +84,7 @@ def stream_split(zpath: Path, out: Path, split: str, extractor,
     labels: list[int] = []
     staging = out / f"X_{split}.raw"
     started = time.time()
+    seen_sha: set[bytes] = set()  # FoolProof: --unique
 
     with zipfile.ZipFile(zpath) as zf, \
             staging.open("wb") as stage, \
@@ -98,6 +102,14 @@ def stream_split(zpath: Path, out: Path, split: str, extractor,
                 for line in fh:
                     if not line.strip():
                         continue
+                    if unique:
+                        # FoolProof: EMBER2024 weekly chunks list every record twice;
+                        # keep the first copy and stride over UNIQUE files.
+                        mt = SHA_RE.search(line)
+                        key = mt.group(1).lower() if mt else line
+                        if key in seen_sha:
+                            continue
+                        seen_sha.add(key)
                     seen += 1
                     if (seen - 1) % record_stride:
                         continue
@@ -182,6 +194,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--meta-fields",
                     default="family,tags,sha256,first_submission_date",
                     help="Label-adjacent fields to keep in the .jsonl sidecar")
+    ap.add_argument("--unique", action="store_true",
+                    help="FoolProof: skip records whose sha256 was already seen "
+                         "(applied before --record-stride)")
     ap.add_argument("--min-free-gb", type=float, default=5.0,
                     help="Refuse to start unless this much disk is free")
     args = ap.parse_args(argv)
@@ -217,7 +232,8 @@ def main(argv: list[str] | None = None) -> int:
 
     stream_split(args.zip_path, out, args.split, extractor, args.limit,
                  args.member_stride, args.record_stride,
-                 [f.strip() for f in args.meta_fields.split(",") if f.strip()])
+                 [f.strip() for f in args.meta_fields.split(",") if f.strip()],
+                 unique=args.unique)
     log.info("\n[+] next: python train.py --vectors %s", out)
     return 0
 
@@ -231,4 +247,4 @@ if __name__ == "__main__":
         raise
     except Exception:  # noqa: BLE001
         logging.getLogger("ml.vectorize_jsonl").exception("vectorize_jsonl crashed")
-        sys.exit(1)
+        sys.exit(1)

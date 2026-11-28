@@ -1,9 +1,9 @@
 {
-  "threshold": 0.4884830176086612,
+  "threshold": 0.5577627334137635,
   "rule": "<= 1% false alarms on held-out clean training files",
-  "train_rows": 25417,
-  "heldout_rows": 4206,
-  "heldout_tpr": 0.9408236705317873,
-  "heldout_false_alarm": 0.00997067448680352,
-  "trees": 520
+  "train_rows": 25591,
+  "heldout_rows": 4230,
+  "heldout_tpr": 0.9394904458598726,
+  "heldout_false_alarm": 0.00989522700814901,
+  "trees": 489
 }

@@ -1,21 +1,24 @@
 {
   "train": {
-    "threshold": 0.4884830176086612,
+    "threshold": 0.5577627334137635,
     "rule": "<= 1% false alarms on held-out clean training files",
-    "train_rows": 25417,
-    "heldout_rows": 4206,
-    "heldout_tpr": 0.9408236705317873,
-    "heldout_false_alarm": 0.00997067448680352,
-    "trees": 520
+    "train_rows": 25591,
+    "heldout_rows": 4230,
+    "heldout_tpr": 0.9394904458598726,
+    "heldout_false_alarm": 0.00989522700814901,
+    "trees": 489
   },
   "test": {
-    "auc_clean_vs_tampered": 0.989805238844449,
-    "flagged_attacked_malware": 0.9503239740820735,
-    "n_attacked": 463,
-    "flagged_perturbed_benign": 0.876993166287016,
-    "n_perturbed": 439,
-    "false_alarm_clean_test_benign_all": 0.016,
-    "n_clean_test_benign": 20000
+    "auc_clean_vs_tampered": 0.9910593010743866,
+    "flagged_attacked_malware": 0.9872159090909091,
+    "n_attacked": 1408,
+    "flagged_perturbed_benign": 0.8608815426997245,
+    "n_perturbed": 1452,
+    "false_alarm_clean_test_benign_all": 0.010067841248145616,
+    "n_clean_test_benign": 59993,
+    "attacked_still_evading_foolproof": 111,
+    "attacked_still_evading_flagged_by_tamper": 101,
+    "n_attacked_vs_foolproof": 1493
   },
   "note": "attacked = test malware after the M2 attack vs the baseline; perturbed = test benign after 1-4 random operators; false alarm = untouched test goodware flagged"
 }

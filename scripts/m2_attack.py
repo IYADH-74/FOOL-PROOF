@@ -34,7 +34,7 @@ def main() -> int:
     summary, rows = run.run([str(config.BASELINE_MODEL)], thr, targets, donors,
                             max_queries=a.max_queries, max_ops=a.max_ops)
     summary["model"] = "baseline"
-    summary["targets"] = "held-out Win64 TEST malware (rawdump: sha256 % 20 == 0)"
+    summary["targets"] = "held-out Win64 TEST malware (rawdump: sha256 % 40 == 0, all 12 test weeks)"
     summary["n_donors"] = len(donors)
     summary["seconds"] = round(time.time() - t0, 1)
     out = config.RESULTS_DIR

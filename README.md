@@ -19,25 +19,25 @@ milestone scripts regenerate. Nothing is typed by hand.
 <!-- AUTO:RESULTS -->
 | Unseen data | Baseline (DaOrcsEDR recipe) | FoolProof |
 |---|---|---|
-| Normal test malware caught (TPR) | 88.1% | 89.4% |
-| Legit test files falsely flagged (FPR) | 0.32% | 0.42% |
-| Test ROC-AUC | 0.9962 | 0.9966 |
-| **Malware caught under attack** (300 queries, 10 edits) | **0.4%** | **77.4%** |
-| Challenge holdout caught: PE files | 59.1% | 65.2% |
-| Challenge holdout caught: Win64 only | 14.3% | 15.7% |
+| Normal test malware caught (TPR) | 95.0% | 94.8% |
+| Legit test files falsely flagged (FPR) | 0.57% | 0.57% |
+| Test ROC-AUC | 0.9978 | 0.9977 |
+| **Malware caught under attack** (300 queries, 10 edits) | **7.6%** | **86.7%** |
+| Challenge holdout caught: PE files | 66.3% | 71.9% |
+| Challenge holdout caught: Win64 only | 29.8% | 29.1% |
 
-Detection vs attack budget (baseline → FoolProof): 0q: 88.9% → 89.3% · 10q: 68.1% → 85.2% · 25q: 22.8% → 82.0% · 50q: 4.0% → 80.8% · 100q: 0.4% → 78.1% · 200q: 0.4% → 77.4% · 300q: 0.4% → 77.4%.
+Detection vs attack budget (baseline → FoolProof): 0q: 94.3% → 94.1% · 10q: 90.7% → 92.4% · 25q: 67.0% → 90.5% · 50q: 30.1% → 89.3% · 100q: 7.6% → 87.6% · 200q: 7.6% → 86.7% · 300q: 7.6% → 86.7%.
 
-**Tamper alarm** (separate model, test data): flags 95.0% of attacked malware and 87.7% of edited goodware; false alarm on 1.6% of untouched legit files (AUC 0.990).
+**Tamper alarm** (separate model, test data): flags 98.7% of attacked malware and 86.1% of edited goodware; false alarm on 1.0% of untouched legit files (AUC 0.991).
 
-Thresholds were chosen on validation (FPR ≤ 0.5%). FoolProof = candidate `adv2_mono`, picked by validation: max validation detection under attack, s.t. clean val TPR >= baseline - 0.05. Test numbers were computed once (`scripts/m3_evaluate.py`). Sizes: 40,000 test rows, 521 attacked test malware, 3,158 challenge-holdout files.
+Thresholds were chosen on validation (FPR ≤ 0.5%). FoolProof = candidate `adv2_mono`, picked by validation: max validation detection under attack, s.t. clean val TPR >= baseline - 0.05. Test numbers were computed once (`scripts/m3_evaluate.py`). Sizes: 119,993 test rows, 1493 attacked test malware, 3,158 challenge-holdout files.
 
 ![robustness curve](results/attack_comparison.png)
 <!-- /AUTO:RESULTS -->
 
 **In one sentence:** a detector that catches most normal malware can be fooled almost every
 time by a cheap automated attacker; adversarial training + monotone constraints keep most of
-that malware caught under the same attack, at a small false-positive cost. **What still gets
+that malware caught under the same attack, with no rise in false positives on the test weeks. **What still gets
 through:** real-world evasive Win64 malware from the EMBER2024 challenge set
 ([`docs/limitations.md`](docs/limitations.md), [`results/false_negatives.md`](results/false_negatives.md)).
 
@@ -67,19 +67,19 @@ Score files from the command line:
 
 ## Reproduce every number
 
-Needs ~1 GB of EMBER2024 data, stored **outside** the repo (default `..\ember_data`, override
+Needs ~31 GB of EMBER2024 data, stored **outside** the repo (default `..\ember_data`, override
 with `$env:FOOLPROOF_DATA`). Approximate times on a 12-thread laptop:
 
 | Step | Command | Writes | Time |
 |---|---|---|---|
-| M1 fetch | `powershell -ExecutionPolicy Bypass -File scripts\m1_fetch.ps1` | data (7 train weeks, 2 test weeks, challenge) | network-bound |
-| M1 vectorise | `.\.venv\Scripts\python.exe scripts\m1_vectorize.py` | `X_*.npy` | ~4 min |
-| M1 baseline | `.\.venv\Scripts\python.exe scripts\m1_baseline.py` | `models/baseline.txt`, `splits/`, `results/baseline_metrics.json` | ~2 min |
-| raw subsets | `.\.venv\Scripts\python.exe -m foolproof.rawdump` | raw records for attack/defence | ~1 min |
+| M1 fetch | `powershell -ExecutionPolicy Bypass -File scripts\m1_fetch.ps1` | data (52 train weeks, 12 test weeks, challenge) | network-bound |
+| M1 vectorise | `.\.venv\Scripts\python.exe scripts\m1_vectorize.py` | `X_*.npy` | ~7 min |
+| M1 baseline | `.\.venv\Scripts\python.exe scripts\m1_baseline.py` | `models/baseline.txt`, `splits/`, `results/baseline_metrics.json` | ~4 min |
+| raw subsets | `.\.venv\Scripts\python.exe -m foolproof.rawdump` | raw records for attack/defence | ~2 min |
 | M2 attack | `.\.venv\Scripts\python.exe scripts\m2_attack.py` | `results/attack_vs_baseline.*` | <1 min |
-| M3 harden | `.\.venv\Scripts\python.exe scripts\m3_harden.py` | candidates + `results/m3_selection.json` | ~15 min |
-| M3 evaluate | `.\.venv\Scripts\python.exe scripts\m3_evaluate.py` | `results/comparison.*`, `attack_comparison.png` | ~1 min |
-| M4 explain | `.\.venv\Scripts\python.exe scripts\m4_explain.py` | tamper model, `false_positives.md`, `false_negatives.md` | ~3 min |
+| M3 harden | `.\.venv\Scripts\python.exe scripts\m3_harden.py` | candidates + `results/m3_selection.json` | ~22 min |
+| M3 evaluate | `.\.venv\Scripts\python.exe scripts\m3_evaluate.py` | `results/comparison.*`, `attack_comparison.png` | ~2 min |
+| M4 explain | `.\.venv\Scripts\python.exe scripts\m4_explain.py` | tamper model, `false_positives.md`, `false_negatives.md` | ~4 min |
 | M5 bundle | `.\.venv\Scripts\python.exe scripts\m5_demo_bundle.py` | `demo/` | <1 min |
 | M6 README | `.\.venv\Scripts\python.exe scripts\m6_readme.py` | this file's tables | seconds |
 
@@ -115,7 +115,7 @@ FoolProof/
 
 - The attack is simulated in **EMBER feature space**, an approximation of editing real binaries.
 - FoolProof is robust to **the attack family it was trained against**; an adaptive attacker may do better.
-- Data is a **subset** of EMBER2024 Win64 (7/52 train weeks, 2/12 test weeks; venue bandwidth), Win64 PE only.
+- Win64 PE only. All 52 train / 12 test weeks of EMBER2024 Win64 are used, but training keeps every 3rd unique file (RAM).
 - **False positives falsely accuse legit software**; each one is listed with reasons in
   [`results/false_positives.md`](results/false_positives.md). The tamper alarm can false-fire on
   unusual legit files (e.g. dual-signed Windows binaries).
@@ -150,6 +150,8 @@ Commit history (generated):
 - `3ac1733` M4: per-verdict explanations, tamper signal, auto-generated FP/FN evidence
 - `b68cab0` M5: Streamlit demo (attacker live vs baseline, FoolProof catches it, legit file passes)
 - `05afa39` M6: README with script-generated results, DISCLOSURE, limitations
+- `dce7d17` docs: refresh generated README history
+- `09acfe5` fix: keep model files and data bundles byte-exact in git
 <!-- /AUTO:HISTORY -->
 
 ## Disclosure & safety

@@ -6,13 +6,13 @@
   "weights": [
     1.0
   ],
-  "threshold": 0.9410293177441102,
+  "threshold": 0.8722852677311188,
   "info": {
-    "fit_rows": 71068,
-    "fit_malicious": 40107,
+    "fit_rows": 167892,
+    "fit_malicious": 88853,
     "monotone": true,
-    "train_seconds": 171.2,
-    "trees": 570,
+    "train_seconds": 413.4,
+    "trees": 684,
     "selected_candidate": "adv2_mono"
   }
 }

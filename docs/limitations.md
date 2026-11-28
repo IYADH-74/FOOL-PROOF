@@ -27,16 +27,17 @@ files.
   missed by both models**, and hardening barely changes that. See
   `results/comparison.md` and section 3 of `results/false_negatives.md`.
 
-## 3. Data: a subset, Win64 only
-- The venue network allowed only part of EMBER2024: **7 of 52 Win64 training weeks**
-  and **2 of 12 test weeks** (`scripts/m1_fetch.ps1`). The full set was downloaded
-  later but is not yet used. Figures will move when retrained on it.
+## 3. Data: Win64 only, training sampled for RAM
+- All **52 Win64 training weeks** and all **12 official test weeks** are used
+  (`scripts/m1_fetch.ps1`, `scripts/m1_vectorize.py`). Test uses every unique file;
+  training keeps every 3rd unique file (~173k of ~520k) because the full matrix
+  (~5 GB, copied several times during training) does not fit a 14 GB laptop.
+  Attack targets and adversarial-training seeds are deterministic sha256 samples.
 - Win64 PE files only. The challenge set also holds Win32, .NET, PDF, ELF and APK
   files. Results are split by file type because blending them misleads: non-PE files
   get flagged simply for not being PEs.
-- The corpus lists most files twice. Training deduplicates by sha256. Test rates are
-  row-level (identical for duplicates), and the false-positive report counts unique
-  files.
+- Each weekly chunk of the corpus lists every file twice. The vectoriser keeps the
+  first copy (`--unique`), so every rate counts unique files.
 - EMBER labels come from AV-vendor consensus at collection time, so some labels are
   wrong, and time drift means newer malware will look different.
 - The challenge holdout is split by date (newest half), not stratified by file type,
@@ -44,15 +45,17 @@ files.
 
 ## 4. The cost of false positives
 - A false positive **falsely accuses legitimate software**. A user may delete a
-  working program, a vendor may get blocked. The hardened model trades a small rise
-  in false positives for robustness. Both numbers are in `results/comparison.md`,
+  working program, a vendor may get blocked. On the test weeks the hardened model
+  flags as many legit files as the baseline (same rate, see `results/comparison.md`),
   and every flagged legit file is listed with its reasons in
   `results/false_positives.md`.
-- The operating threshold keeps validation false positives at or below 0.5%. On a
+- The operating threshold keeps validation false positives at or below 0.5%; on the
+  later test weeks the rate drifts slightly above it. On a
   machine with thousands of executables that is still several false alarms.
 - **Tamper alarm false alarms:** legitimate files with unusual but honest structure,
-  such as dual-signed Windows binaries, can trip the tamper signal
-  (`scripts/score_file.py C:\Windows\explorer.exe` does). The rate on untouched test
+  such as dual-signed Windows binaries, score higher on the tamper signal
+  (`scripts/score_file.py C:\Windows\explorer.exe` prints its tamper score next to the
+  threshold; a model trained on less data flagged it). The rate on untouched test
   goodware is in `results/tamper_metrics.json`. The alarm is a hint for an analyst,
   not a verdict.
 

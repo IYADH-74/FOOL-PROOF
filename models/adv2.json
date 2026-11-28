@@ -6,12 +6,12 @@
   "weights": [
     1.0
   ],
-  "threshold": 0.9400700305744311,
+  "threshold": 0.8733542453540011,
   "info": {
-    "fit_rows": 71068,
-    "fit_malicious": 40107,
+    "fit_rows": 167892,
+    "fit_malicious": 88853,
     "monotone": false,
-    "train_seconds": 127.8,
-    "trees": 435
+    "train_seconds": 257.2,
+    "trees": 523
   }
 }

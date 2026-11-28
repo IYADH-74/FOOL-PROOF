@@ -2,10 +2,11 @@
 
     python scripts/m1_vectorize.py
 
-Bandwidth at the venue was ~1.6 Mbit/s, so we could not pull the 7 GB release.
-scripts/m1_fetch.ps1 range-reads a subset of the official weekly chunks:
-  train: 7 of 52 Win64 train weeks, spread over the year (0,8,17,26,34,43,51)
-  test : the first 2 of 12 official Win64 test weeks (sha256-disjoint from train)
+Inputs (fetched by scripts/m1_fetch.ps1; precomputed EMBER v3 features, no binaries):
+  train: all 52 official Win64 train weeks. Each weekly chunk lists every file twice,
+         so records are deduplicated while streaming (--unique) and every 3rd unique
+         file is kept (~173k files over the whole year; RAM-bounded for a 14 GB laptop)
+  test : all 12 official Win64 test weeks, every unique file (sha256-disjoint from train)
   challenge: all 6,315 evasive files (full challenge.zip)
 """
 
@@ -23,8 +24,8 @@ JOBS = [
     # keep file_type so results can be broken down instead of blended.
     ("challenge", "challenge.zip",
      ["--meta-fields", "family,tags,sha256,first_submission_date,file_type"]),
-    ("test", "Win64_test_partial.zip", []),
-    ("train", "Win64_train_weeks.zip", []),
+    ("test", "Win64_test_full.zip", ["--unique"]),
+    ("train", "Win64_train_full.zip", ["--unique", "--record-stride", "3"]),
 ]
 
 
