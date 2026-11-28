@@ -149,6 +149,7 @@ Commit history (generated):
 - `8627cfa` M3: hardened detector (adversarial training + monotone constraints), selected on validation
 - `3ac1733` M4: per-verdict explanations, tamper signal, auto-generated FP/FN evidence
 - `b68cab0` M5: Streamlit demo (attacker live vs baseline, FoolProof catches it, legit file passes)
+- `05afa39` M6: README with script-generated results, DISCLOSURE, limitations
 <!-- /AUTO:HISTORY -->
 
 ## Disclosure & safety
