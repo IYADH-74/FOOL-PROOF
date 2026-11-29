@@ -214,9 +214,16 @@ with tab3:
     st.subheader("A real, legitimate program from this computer")
     st.caption("The file is only read and parsed (thrember) in memory; nothing is ever written to disk, "
                "executed or modified. Use legitimate files only -- this demo is not a sandbox. "
-               "Scan as many files as you like, one after another.")
+               "Scan as many files as you like, one after another. Any file extension is accepted: "
+               "a file with the wrong (or no) extension is just reported as 'not a Windows program', "
+               "not rejected by the uploader.")
     path = st.text_input("Path to a Windows program (.exe / .dll)", r"C:\Windows\System32\notepad.exe")
-    up = st.file_uploader("...or upload a legitimate program", type=["exe", "dll"])
+    up = st.file_uploader(
+        "...or upload a file",
+        help="Any file is accepted, not just .exe/.dll. Real-world samples (and some legitimate "
+             "files -- .sys drivers, .scr screensavers, .ocx/.cpl controls) often carry a different "
+             "or missing extension; the parser (foolproof/vectors.py) doesn't need the extension to "
+             "be right, it reports 'not a Windows program' itself for anything that isn't a valid PE.")
     name, bytez = None, None
     if up is not None:
         name, bytez = up.name, up.getvalue()          # kept in memory only; never written to disk
