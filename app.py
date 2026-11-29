@@ -1,10 +1,13 @@
 """FoolProof demo: AI attacker vs AI defender.   Run:  streamlit run app.py
 
 Works offline from a fresh clone: models/ + demo/ (EMBER feature records, no binaries).
+Typography is a system font stack on purpose (no Google Fonts / CDN): the whole point of
+this demo is working at a venue with bad wifi, so it never depends on a network fetch.
 """
 
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -20,7 +23,6 @@ from foolproof.vectors import vectorize, vectorize_bytes, vectorize_file
 st.set_page_config(page_title="FoolProof", page_icon="🛡️", layout="wide")
 
 BUDGET = dict(max_queries=300, max_ops=10)       # identical to the evaluation
-RED, GREEN, AMBER = "#c7362f", "#1f8a4c", "#b26b00"
 OP_WORDS = {
     "overlay_append": "appended {nbytes} of benign-looking data after the end of the program",
     "overlay_random": "appended {nbytes} of random bytes after the end of the program",
@@ -31,6 +33,117 @@ OP_WORDS = {
     "swap_richheader": "replaced the build fingerprint (Rich header) with a legit program's",
     "forge_signature": "attached a certificate table copied from a signed legit program (it would not verify)",
 }
+
+# --------------------------------------------------------------------------- theme
+# Two full token sets, reusing the palette already validated (dataviz CVD/contrast
+# checks) for the project's pitch deck, so the live demo, the plots and the README
+# all read as one product. Every color elsewhere in this file is a var(--token)
+# reference, so flipping the toggle below re-themes literally everything, live,
+# with no re-render of data: the verdict badges, chart and history table included.
+THEMES = {
+    "dark": dict(bg="#0f1217", panel="#161b22", fg="#e7ebf1", muted="#9aa4b3", line="#29303b",
+                 tint="#17253a", base="#4a90e2", fool="#dd6630", safe="#1f8a4c",
+                 danger="#d1453f", caution="#b06f12", tint_safe="#142a1d", tint_danger="#2a1716",
+                 tint_caution="#241c10", shadow="rgba(0,0,0,.45)"),
+    "light": dict(bg="#f5f7fa", panel="#ffffff", fg="#141820", muted="#566070", line="#dde2ea",
+                  tint="#eaf1fb", base="#2a78d6", fool="#eb6834", safe="#1f8a4c",
+                  danger="#c7362f", caution="#b26b00", tint_safe="#e8f5ee", tint_danger="#fbeae8",
+                  tint_caution="#fbf1df", shadow="rgba(20,24,32,.08)"),
+}
+st.session_state.setdefault("dark_mode", True)
+TOK = THEMES["dark" if st.session_state["dark_mode"] else "light"]
+RED, GREEN, AMBER = "var(--danger)", "var(--safe)", "var(--caution)"
+
+
+def inject_theme(t: dict) -> None:
+    st.markdown(f"""<style>
+:root {{
+  --bg:{t['bg']}; --panel:{t['panel']}; --fg:{t['fg']}; --muted:{t['muted']}; --line:{t['line']};
+  --tint:{t['tint']}; --base:{t['base']}; --fool:{t['fool']}; --safe:{t['safe']};
+  --danger:{t['danger']}; --caution:{t['caution']}; --tint-safe:{t['tint_safe']};
+  --tint-danger:{t['tint_danger']}; --tint-caution:{t['tint_caution']}; --shadow:{t['shadow']};
+}}
+.stApp {{ background: var(--bg); }}
+[data-testid="stMain"] .block-container {{ max-width: 1120px; padding-top: 2.2rem; }}
+.stApp, .stApp p, .stApp li, .stApp label, [data-testid="stMarkdownContainer"] {{ color: var(--fg); }}
+[data-testid="stHeading"] * {{
+  font-family: -apple-system, "Segoe UI Semibold", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.01em; font-weight: 700; color: var(--fg);
+}}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{ color: var(--muted) !important; }}
+hr, [data-testid="stDivider"] {{ border-color: var(--line) !important; background: var(--line) !important; }}
+
+/* header toggle: Streamlit's toggle track is a plain div, no colour-bearing testid/class
+   survives minification, but React Aria's own data-selected attribute on the <label> does. */
+[data-testid="stCheckbox"] {{ display: flex; justify-content: flex-end; }}
+[data-testid="stCheckbox"] label[data-selected="true"] > div:first-of-type {{ background: var(--fool) !important; }}
+[data-testid="stCheckbox"] label[data-selected="false"] > div:first-of-type {{ background: var(--line) !important; }}
+[data-testid="stWidgetLabel"] p {{ color: var(--muted) !important; font-size: .85rem; }}
+
+/* tabs */
+[data-testid="stTabs"] [role="tablist"] {{ gap: 2px; border-bottom: 1px solid var(--line); }}
+[data-testid="stTabs"] [role="tab"] {{ color: var(--muted); font-weight: 600; }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {{
+  color: var(--fool); border-bottom: 2.5px solid var(--fool);
+}}
+[data-testid="stTabs"] [role="tab"] p {{ color: inherit !important; }}
+
+/* metric tiles */
+[data-testid="stMetric"] {{
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 18px 10px; box-shadow: 0 1px 3px var(--shadow);
+}}
+[data-testid="stMetricLabel"] p {{ color: var(--muted) !important; font-size: .82rem; }}
+[data-testid="stMetricValue"] {{ color: var(--fg); font-variant-numeric: tabular-nums; }}
+[data-testid="stMetricDelta"] {{ font-variant-numeric: tabular-nums; }}
+
+/* buttons */
+[data-testid="stBaseButton-primary"] {{
+  background: var(--fool); border: 1px solid var(--fool); color: #fff; border-radius: 8px; font-weight: 600;
+}}
+[data-testid="stBaseButton-primary"]:hover {{ filter: brightness(1.08); border-color: var(--fool); color: #fff; }}
+[data-testid="stBaseButton-secondary"] {{
+  background: var(--panel); border: 1px solid var(--line); color: var(--fg); border-radius: 8px;
+}}
+[data-testid="stBaseButton-secondary"]:hover {{ border-color: var(--fool); color: var(--fool); }}
+
+/* alerts, tinted by severity */
+[data-testid="stAlert"] {{ border-radius: 10px; border: 1px solid var(--line); }}
+[data-testid="stAlertContentInfo"] {{ background: var(--tint); }}
+[data-testid="stAlertContentWarning"] {{ background: var(--tint-caution); }}
+[data-testid="stAlertContentError"] {{ background: var(--tint-danger); }}
+[data-testid="stAlertContentSuccess"] {{ background: var(--tint-safe); }}
+
+/* expander, inputs, uploader */
+[data-testid="stExpander"] details {{ background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }}
+[data-testid="stExpander"] summary {{ background: var(--panel) !important; color: var(--fg); }}
+[data-testid="stExpander"] summary:hover {{ color: var(--fool); }}
+[data-testid="stExpanderDetails"] {{ background: var(--panel); }}
+[data-testid="stTextInput"] input {{
+  background: var(--panel); color: var(--fg); border-color: var(--line) !important; border-radius: 8px;
+}}
+[data-testid="stTextInput"] input:focus {{ border-color: var(--fool) !important; box-shadow: 0 0 0 1px var(--fool); }}
+[data-testid="stFileUploaderDropzone"] {{ background: var(--panel); border: 1px dashed var(--line); border-radius: 10px; }}
+[data-testid="stFileUploaderDropzone"] * {{ color: var(--muted); }}
+
+/* chart image: this one PNG is pre-rendered on white, so frame it as a deliberate card
+   instead of letting it float as a stray white rectangle in dark mode */
+[data-testid="stImage"] {{
+  background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+}}
+[data-testid="stImage"] img {{ border-radius: 6px; }}
+
+/* markdown tables (comparison.md) + our own history table */
+.stApp table {{ border-collapse: collapse; width: 100%; font-size: .92rem; }}
+.stApp table th, .stApp table td {{ border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; }}
+.stApp table th {{ color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }}
+.fp-card {{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 8px; }}
+.fp-legend {{ display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 6px; }}
+.fp-legend i {{ display: inline-block; width: 12px; vertical-align: middle; margin-right: 5px; }}
+
+::-webkit-scrollbar {{ width: 10px; height: 10px; }}
+::-webkit-scrollbar-thumb {{ background: var(--line); border-radius: 6px; }}
+</style>""", unsafe_allow_html=True)
 
 
 # --------------------------------------------------------------------------- data
@@ -63,7 +176,8 @@ def badge(text: str, color: str) -> str:
 
 def verdict_badge(score: float, thr: float, who: str) -> str:
     mal = score >= thr
-    return badge(f"{who}: {'MALICIOUS' if mal else 'BENIGN'}  ·  score {score:.3f}", RED if mal else GREEN)
+    return badge(f"{html.escape(who)}: {'MALICIOUS' if mal else 'BENIGN'}  ·  score {score:.3f}",
+                 RED if mal else GREEN)
 
 
 def reason_bars(e: dict, side: str, color: str, n: int = 5) -> str:
@@ -72,17 +186,17 @@ def reason_bars(e: dict, side: str, color: str, n: int = 5) -> str:
         return "<p style='opacity:0.65'>nothing notable</p>"
     # one scale for BOTH sides, so a small benign push never looks as big as a large malicious one
     m = max(abs(r["log_odds"]) for s in ("pushes_malicious", "pushes_benign") for r in e[s][:n]) or 1
-    html = []
+    rows_html = []
     for r in rows:
         w = int(100 * abs(r["log_odds"]) / m)
         ev = ""
         if r.get("evidence"):
-            ev = f"<div style='opacity:0.65;font-size:0.8rem'>e.g. {', '.join(r['evidence'][:3])}</div>"
-        html.append(  # text inherits the theme colour so it reads in light and dark mode
-            f"<div style='margin:6px 0'><div style='font-size:0.9rem'>{r['reason']} "
+            ev = f"<div style='opacity:0.65;font-size:0.8rem'>e.g. {html.escape(', '.join(r['evidence'][:3]))}</div>"
+        rows_html.append(  # text inherits the theme colour so it reads in light and dark mode
+            f"<div style='margin:6px 0'><div style='font-size:0.9rem'>{html.escape(r['reason'])} "
             f"<span style='opacity:0.65'>({r['log_odds']:+.2f})</span></div>"
             f"<div style='background:{color};height:8px;width:{w}%;border-radius:4px'></div>{ev}</div>")
-    return "".join(html)
+    return "".join(rows_html)
 
 
 def show_explanation(det: Detector, x: np.ndarray, raw: dict | None, who: str):
@@ -101,28 +215,85 @@ def show_tamper(T: tamper.Tamper, x: np.ndarray):
     t = T.explain(x)
     if t["tampered"]:
         st.markdown(badge(f"⚠ TAMPER ALARM · {t['tamper_score']:.2f}", AMBER), unsafe_allow_html=True)
-        st.markdown("This file shows traces of evasion edits: " + "; ".join(t["looks_like"]) + ".")
+        st.markdown("This file shows traces of evasion edits: " + html.escape("; ".join(t["looks_like"])) + ".")
     else:
         st.markdown(f"Tamper signal: **{t['tamper_score']:.2f}** (alarm at {t['threshold']:.2f}): no sign of evasion edits.")
     return t
 
 
-def trace_chart(res, thr: float):
+def trace_chart(res, thr: float) -> None:
+    """Theme-reactive inline SVG (replaces st.line_chart): a native Vega chart bakes its
+    background/axis colours in at render time from Streamlit's OWN static theme config, so
+    it can't follow our session-state toggle. This draws it ourselves with var(--token)
+    colours, which the browser re-resolves live the instant the toggle flips the CSS above --
+    no data recompute, no rerender, just a repaint."""
     q = [0] + [a for a, _ in res.score_trace]
-    s = [res.start_score] + [b for _, b in res.score_trace]
-    df = pd.DataFrame({"queries": q, "baseline score": s, "alarm threshold": thr}).set_index("queries")
-    st.line_chart(df, color=["#2a78d6", "#9a9890"], height=230)
+    s = [res.start_score] + [sc for _, sc in res.score_trace]
+    W, H, L, R, Tp, B = 680, 220, 44, 14, 14, 30
+    n = len(q)
+
+    def x(i): return L + i * (W - L - R) / max(n - 1, 1)
+
+    def y(v): return Tp + (1 - v) * (H - Tp - B)
+
+    pts = " ".join(f"{x(i):.1f},{y(s[i]):.1f}" for i in range(n))
+    grid = "".join(
+        f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--line)" stroke-width="1"/>'
+        f'<text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="var(--muted)">{int(v * 100)}%</text>'
+        for v in (0, .25, .5, .75, 1))
+    step = max(1, n // 8)
+    xlabels = "".join(
+        f'<text x="{x(i):.1f}" y="{H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">{q[i]}</text>'
+        for i in range(0, n, step))
+    dots = "".join(f'<circle cx="{x(i):.1f}" cy="{y(s[i]):.1f}" r="3.2" fill="var(--base)"/>' for i in range(n))
+    svg = f"""<div class="fp-card">
+<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto;display:block" role="img"
+     aria-label="Baseline score versus attacker queries, threshold {thr:.3f}">
+  {grid}
+  <line x1="{L}" x2="{W - R}" y1="{y(thr):.1f}" y2="{y(thr):.1f}" stroke="var(--caution)"
+        stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="{pts}" fill="none" stroke="var(--base)" stroke-width="2.2"
+            stroke-linejoin="round" stroke-linecap="round"/>
+  {dots}
+  {xlabels}
+</svg>
+<div class="fp-legend">
+  <span><i style="height:2px;background:var(--base)"></i>baseline score</span>
+  <span><i style="border-top:1.5px dashed var(--caution)"></i>alarm threshold</span>
+  <span style="margin-left:auto">attacker queries &rarr;</span>
+</div>
+</div>"""
+    st.markdown(svg, unsafe_allow_html=True)
+
+
+def history_table(hist: list[dict]) -> str:
+    rows = "".join(
+        f"<tr><td>{html.escape(r['file'])}</td><td>{r['size']}</td>"
+        f"<td style='font-variant-numeric:tabular-nums'>{r['baseline']:.3f}</td>"
+        f"<td style='font-variant-numeric:tabular-nums'>{r['foolproof']:.3f}</td>"
+        f"<td style='font-variant-numeric:tabular-nums'>{r['tamper']:.2f}</td>"
+        f"<td>{html.escape(r['parse'])}</td></tr>" for r in hist)
+    return (f'<table class="fp-table"><thead><tr><th>File</th><th>Size</th><th>Baseline</th>'
+            f"<th>FoolProof</th><th>Tamper</th><th>Parse</th></tr></thead><tbody>{rows}</tbody></table>")
 
 
 # --------------------------------------------------------------------------- page
+inject_theme(TOK)
 b, fp, T = models()
 targets, donors = bundle()
 cmp_path = config.RESULTS_DIR / "comparison.json"
 cmp = json.loads(cmp_path.read_text()) if cmp_path.exists() else None
 
-st.title("🛡️ FoolProof")
-st.markdown("**The malware detector that can't be fooled (easily).** An AI attacker disguises malware "
-            "with edits that keep it working; FoolProof is trained to see through them, and explains every verdict.")
+head_l, head_r = st.columns([6, 1])
+with head_l:
+    st.title("🛡️ FoolProof")
+    st.markdown("**The malware detector that can't be fooled (easily).** An AI attacker disguises malware "
+                "with edits that keep it working; FoolProof is trained to see through them, and explains every verdict.")
+with head_r:
+    st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
+    st.toggle("🌙 Dark", key="dark_mode", help="Switch the whole page between dark and light -- everything "
+                                               "re-themes live: badges, charts, history table included.")
+
 if cmp:
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Under attack · Baseline", f"{100 * cmp['baseline']['attack']['detection_rate_under_attack']:.1f}%",
@@ -247,14 +418,14 @@ with tab3:
             st.error(f"Could not read {name}: {exc}")
     scan = st.session_state.get("scan")
     if scan and scan[0] != cur_id and cur_id is not None:
-        st.info(f"📄 **{name}** is loaded but not scanned yet -- click **🔎 Scan this file** above.")
+        st.info(f"📄 **{html.escape(name)}** is loaded but not scanned yet -- click **🔎 Scan this file** above.")
     elif scan:
         _, name, x, raw, warnings = scan
-        st.markdown(f"**{Path(name).name}**, {kb(raw['general']['size'])}, "
+        st.markdown(f"**{html.escape(Path(name).name)}**, {kb(raw['general']['size'])}, "
                     f"{'signed' if (raw.get('authenticode') or {}).get('num_certs') else 'unsigned'}")
         if warnings:
             st.warning(f"⚠ Could not fully parse this file as a PE: {len(warnings)} feature group(s) "
-                       f"degraded ({', '.join(warnings)}). A file this malformed is itself suspicious -- "
+                       f"degraded ({html.escape(', '.join(warnings))}). A file this malformed is itself suspicious -- "
                        "real malware often corrupts its own headers to break static-analysis tools -- "
                        "so the verdict below is still computed, on whatever structure did parse.")
         c1, c2 = st.columns(2)
@@ -267,7 +438,7 @@ with tab3:
     hist = st.session_state.get("scan_history")
     if hist:
         with st.expander(f"📋 Scanned this session ({len(hist)})", expanded=False):
-            st.dataframe(pd.DataFrame(hist), hide_index=True, use_container_width=True)
+            st.markdown(history_table(hist), unsafe_allow_html=True)
             if st.button("Clear history", key="clear_scan_history"):
                 st.session_state["scan_history"] = []
                 st.rerun()
