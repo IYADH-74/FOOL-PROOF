@@ -1,0 +1,4 @@
+# Dev-only dependency for running the test suite (tests/), not the demo itself.
+# The demo's own requirements.txt is untouched; install this separately with:
+#   .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+pytest==9.2.0

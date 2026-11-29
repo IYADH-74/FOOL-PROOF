@@ -87,6 +87,20 @@ Splits are fixed: the official EMBER2024 test weeks are never trained on, valida
 newest training week, and the challenge holdout is frozen in `splits/challenge_holdout.txt`.
 All randomness is seeded.
 
+## Tests
+
+`tests/` is a pytest suite that needs only what's already committed (models, `demo/`) --
+no dataset. It covers the parser against malformed/adversarial files (hand-built in-process,
+never a real sample), model scoring against the demo bundle's known verdicts, explanations,
+the tamper alarm, the 8 attack operators (including the monotone-columns claim itself), and
+a headless UI smoke test (`streamlit.testing.v1.AppTest`) that runs the app, flips the theme,
+and fires a live attack, all checked for zero exceptions.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest tests\ -v
+```
+
 ## How it works
 
 | Piece | File | Idea |
