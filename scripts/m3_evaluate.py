@@ -64,11 +64,12 @@ def main() -> int:
 
     b, f = res["baseline"], res["foolproof"]
     pct = lambda x: f"{100 * x:.1f}%"  # noqa: E731
+    pct2 = lambda x: f"{100 * x:.2f}%"  # noqa: E731 -- FPR needs the extra digit: it's well under 1%
     lines = [f"| Metric (unseen data) | Baseline | FoolProof ({sel}) |", "|---|---|---|",
              f"| Test ROC-AUC | {b['test']['roc_auc']:.4f} | {f['test']['roc_auc']:.4f} |",
              f"| Test TPR at validation threshold | {pct(b['test']['tpr'])} | {pct(f['test']['tpr'])} |",
-             f"| Test FPR at validation threshold | {pct(b['test']['fpr'])} ({b['test']['false_positives']} files) "
-             f"| {pct(f['test']['fpr'])} ({f['test']['false_positives']} files) |"]
+             f"| Test FPR at validation threshold | {pct2(b['test']['fpr'])} ({b['test']['false_positives']} files) "
+             f"| {pct2(f['test']['fpr'])} ({f['test']['false_positives']} files) |"]
     for name, _ in SLICES:
         lines.append(f"| Challenge holdout caught, {name} (n={b['challenge_holdout'][name]['n']}) | "
                      f"{pct(b['challenge_holdout'][name]['caught'])} | {pct(f['challenge_holdout'][name]['caught'])} |")

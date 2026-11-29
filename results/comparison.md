@@ -6,7 +6,7 @@ Attack: 1493 held-out test malware, black-box, <= 300 queries and <= 10 edits, s
 |---|---|---|
 | Test ROC-AUC | 0.9978 | 0.9977 |
 | Test TPR at validation threshold | 95.0% | 94.8% |
-| Test FPR at validation threshold | 0.6% (341 files) | 0.6% (341 files) |
+| Test FPR at validation threshold | 0.57% (341 files) | 0.57% (341 files) |
 | Challenge holdout caught, all (n=3158) | 77.5% | 81.3% |
 | Challenge holdout caught, pe_only (n=2106) | 66.3% | 71.9% |
 | Challenge holdout caught, Win64 (n=650) | 29.8% | 29.1% |

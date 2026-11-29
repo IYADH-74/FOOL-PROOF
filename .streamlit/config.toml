@@ -1,0 +1,4 @@
+# FoolProof demo: this is a local, one-off presentation app, not something anyone
+# will click "Deploy" or "Rerun in cloud" on from the running page.
+[client]
+toolbarMode = "minimal"
