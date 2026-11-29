@@ -213,7 +213,8 @@ with tab2:
 with tab3:
     st.subheader("A real, legitimate program from this computer")
     st.caption("The file is only read and parsed (thrember) in memory; nothing is ever written to disk, "
-               "executed or modified. Use legitimate files only -- this demo is not a sandbox.")
+               "executed or modified. Use legitimate files only -- this demo is not a sandbox. "
+               "Scan as many files as you like, one after another.")
     path = st.text_input("Path to a Windows program (.exe / .dll)", r"C:\Windows\System32\notepad.exe")
     up = st.file_uploader("...or upload a legitimate program", type=["exe", "dll"])
     name, bytez = None, None
@@ -221,15 +222,27 @@ with tab3:
         name, bytez = up.name, up.getvalue()          # kept in memory only; never written to disk
     elif path and Path(path).is_file():
         name, bytez = Path(path).name, Path(path).read_bytes()
+    # Identifies the file currently loaded in the widgets above, so a stale scan from a
+    # PREVIOUS file never lingers on screen looking current once a new one is loaded.
+    cur_id = (name, len(bytez)) if name else None
     if name and st.button("🔎 Scan this file", type="primary"):
         try:
             x, raw, warnings = vectorize_bytes(bytez)
-            st.session_state["scan"] = (name, x, raw, warnings)
+            st.session_state["scan"] = (cur_id, name, x, raw, warnings)
+            hist = st.session_state.setdefault("scan_history", [])
+            hist.insert(0, {
+                "file": name, "size": kb(raw["general"]["size"]),
+                "baseline": float(b.predict(x)[0]), "foolproof": float(fp.predict(x)[0]),
+                "tamper": float(T.score(x)[0]), "parse": "clean" if not warnings else f"{len(warnings)} degraded",
+            })
+            del hist[15:]  # keep the demo snappy across many consecutive scans
         except ValueError as exc:  # only raised for an over-the-limit file; malformed PEs degrade instead
             st.error(f"Could not read {name}: {exc}")
     scan = st.session_state.get("scan")
-    if scan:
-        name, x, raw, warnings = scan
+    if scan and scan[0] != cur_id and cur_id is not None:
+        st.info(f"📄 **{name}** is loaded but not scanned yet -- click **🔎 Scan this file** above.")
+    elif scan:
+        _, name, x, raw, warnings = scan
         st.markdown(f"**{Path(name).name}**, {kb(raw['general']['size'])}, "
                     f"{'signed' if (raw.get('authenticode') or {}).get('num_certs') else 'unsigned'}")
         if warnings:
@@ -244,6 +257,13 @@ with tab3:
         show_tamper(T, x)
         st.markdown("#### Why FoolProof decided this")
         show_explanation(fp, x, raw, "FoolProof")
+    hist = st.session_state.get("scan_history")
+    if hist:
+        with st.expander(f"📋 Scanned this session ({len(hist)})", expanded=False):
+            st.dataframe(pd.DataFrame(hist), hide_index=True, use_container_width=True)
+            if st.button("Clear history", key="clear_scan_history"):
+                st.session_state["scan_history"] = []
+                st.rerun()
 
 # ---------------------------------------------------------------- 4. results
 with tab4:
